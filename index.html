@@ -425,73 +425,74 @@
             </div>
 
             <div class="grid md:grid-cols-2 gap-8">
-                <!-- Caloriq (Flagship App) -->
-                <div class="glass-card rounded-3xl overflow-hidden flex flex-col justify-between group border-emerald-500/30 hover:border-emerald-400 transition-all shadow-xl hover:shadow-emerald-500/10">
+                <!-- CRConnect (Officially Released App) -->
+                <div class="glass-card rounded-3xl overflow-hidden flex flex-col justify-between group border-purple-500/30 hover:border-purple-400 transition-all shadow-xl hover:shadow-purple-500/10">
                     <div class="p-6 md:p-8 space-y-5">
                         <div class="flex justify-between items-center">
                             <span class="px-3 py-1 rounded-full text-xs font-mono bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-semibold flex items-center gap-1.5">
-                                <i class="fas fa-heartbeat text-xs"></i> Health & Macro Tracker
+                                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span> Released v1.2
                             </span>
-                            <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-800/90 text-slate-300 border border-slate-700">
-                                v1.0.0 Stable
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-purple-500/10 text-purple-300 border border-purple-500/30">
+                                Campus Voting & Security
                             </span>
                         </div>
                         <div>
-                            <h3 class="text-3xl font-extrabold text-slate-100 group-hover:text-emerald-400 transition-colors flex items-center gap-3">
-                                Caloriq
+                            <h3 class="text-3xl font-extrabold text-slate-100 group-hover:text-neonPurple transition-colors flex items-center gap-3">
+                                CRConnect
                                 <span class="text-xs px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 font-mono font-normal">Active Release</span>
                             </h3>
                             <p class="text-slate-300 text-sm leading-relaxed mt-2">
-                                Smart calorie, macronutrient, and hydration tracking application. Features custom-painted cubic bezier floating dock navigation, Mifflin-St Jeor TDEE budgeting engine, and mathematically adaptive Light/Dark mode.
+                                Official campus voting and CR management ecosystem featuring dark glassmorphic Figma aesthetics, anti-dual-voting tamper resistance, and instant vote aggregation algorithms.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 pt-1">
+                            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-800 text-slate-300">Java</span>
+                            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-800 text-slate-300">Android SDK</span>
+                            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-800 text-slate-300">Figma UI</span>
+                            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-800 text-slate-300">Security Layer</span>
+                        </div>
+                    </div>
+                    <div class="p-6 md:p-8 pt-0 flex flex-wrap gap-3">
+                        <a href="https://github.com/shaddhow/CRConnect-App" target="_blank" class="flex-1 min-w-[140px] py-3 rounded-xl font-mono text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 hover:border-neonPurple transition-all flex items-center justify-center gap-2">
+                            <i class="fab fa-github text-sm"></i> Source Code
+                        </a>
+                        <a href="https://github.com/shaddhow/CRConnect-App/releases" target="_blank" class="flex-1 min-w-[140px] py-3 rounded-xl font-mono text-xs font-semibold bg-gradient-to-r from-purple-600 to-pink-600 hover:opacity-90 text-white shadow-lg transition-all flex items-center justify-center gap-2">
+                            <i class="fas fa-download text-sm"></i> Download Release
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Caloriq (In Active Development / Upcoming Flagship) -->
+                <div class="glass-card rounded-3xl overflow-hidden flex flex-col justify-between group border-cyan-500/30 hover:border-cyan-400 transition-all shadow-xl hover:shadow-cyan-500/10">
+                    <div class="p-6 md:p-8 space-y-5">
+                        <div class="flex justify-between items-center">
+                            <span class="px-3 py-1 rounded-full text-xs font-mono bg-amber-500/10 text-amber-400 border border-amber-500/30 font-semibold flex items-center gap-1.5">
+                                <i class="fas fa-tools text-xs"></i> In Active Development
+                            </span>
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-800/90 text-slate-400 border border-slate-700">
+                                Pre-Release / WIP
+                            </span>
+                        </div>
+                        <div>
+                            <h3 class="text-3xl font-extrabold text-slate-100 group-hover:text-neonCyan transition-colors flex items-center gap-3">
+                                Caloriq
+                                <span class="text-xs px-2 py-0.5 rounded bg-amber-500/10 text-amber-400 border border-amber-500/30 font-mono font-normal">Building</span>
+                            </h3>
+                            <p class="text-slate-300 text-sm leading-relaxed mt-2">
+                                Next-gen calorie, macronutrient, and hydration tracking application. Currently engineering custom-painted cubic bezier dock navigation, Mifflin-St Jeor TDEE engine, and vector Q logo.
                             </p>
                         </div>
                         <div class="flex flex-wrap gap-2 pt-1">
                             <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-800 text-slate-300">Flutter 3.x</span>
                             <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-800 text-slate-300">Dart</span>
                             <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-800 text-slate-300">Material 3 Bento</span>
-                            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-800 text-slate-300">Vector CustomPainter</span>
+                            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-800 text-slate-300">CustomPainter</span>
                             <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-800 text-slate-300">Provider State</span>
                         </div>
                     </div>
                     <div class="p-6 md:p-8 pt-0 flex flex-wrap gap-3">
-                        <a href="https://github.com/shaddhow/Caloriq" target="_blank" class="flex-1 min-w-[140px] py-3 rounded-xl font-mono text-xs font-semibold bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 hover:border-emerald-400 transition-all flex items-center justify-center gap-2">
-                            <i class="fab fa-github text-sm"></i> Source Code
-                        </a>
-                        <a href="https://github.com/shaddhow/Caloriq/releases" target="_blank" class="flex-1 min-w-[140px] py-3 rounded-xl font-mono text-xs font-semibold bg-gradient-to-r from-emerald-500 to-teal-600 hover:opacity-90 text-white shadow-lg transition-all flex items-center justify-center gap-2">
-                            <i class="fas fa-download text-sm"></i> Download APK
-                        </a>
-                    </div>
-                </div>
-
-                <!-- CRConnect (Campus Voting Platform) -->
-                <div class="glass-card rounded-3xl overflow-hidden flex flex-col justify-between group">
-                    <div class="p-6 md:p-8 space-y-5">
-                        <div class="flex justify-between items-center">
-                            <span class="px-3 py-1 rounded-full text-xs font-mono bg-purple-500/20 text-purple-300 border border-purple-500/40 font-semibold flex items-center gap-1.5">
-                                <i class="fas fa-vote-yea text-xs"></i> Campus Security & Voting
-                            </span>
-                            <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-800/90 text-slate-300 border border-slate-700">
-                                Production v1.2
-                            </span>
-                        </div>
-                        <div>
-                            <h3 class="text-3xl font-extrabold text-slate-100 group-hover:text-neonPurple transition-colors">
-                                CRConnect
-                            </h3>
-                            <p class="text-slate-300 text-sm leading-relaxed mt-2">
-                                Campus voting and CR management ecosystem featuring dark glassmorphic Figma aesthetics, anti-dual-voting tamper resistance, and instant vote aggregation algorithms.
-                            </p>
-                        </div>
-                        <div class="flex flex-wrap gap-2 pt-1">
-                            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-800 text-slate-300">Java</span>
-                            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-800 text-slate-300">Android SDK</span>
-                            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-800 text-slate-300">Figma Design</span>
-                            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-800 text-slate-300">Security Logic</span>
-                        </div>
-                    </div>
-                    <div class="p-6 md:p-8 pt-0 flex flex-wrap gap-3">
-                        <a href="https://github.com/shaddhow/CRConnect-App" target="_blank" class="w-full py-3 rounded-xl font-mono text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 hover:border-neonPurple transition-all flex items-center justify-center gap-2">
-                            <i class="fab fa-github text-sm"></i> View Repository <i class="fas fa-arrow-right text-xs"></i>
+                        <a href="https://github.com/shaddhow/Caloriq" target="_blank" class="w-full py-3 rounded-xl font-mono text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-neonCyan border border-slate-700 hover:border-neonCyan transition-all flex items-center justify-center gap-2">
+                            <i class="fab fa-github text-sm"></i> Track Development on GitHub <i class="fas fa-arrow-right text-xs"></i>
                         </a>
                     </div>
                 </div>
@@ -857,7 +858,7 @@
             } else if (command === 'skills') {
                 response = 'Flutter, Dart, Java (Android SDK), C++, Python, Material 3, Figma, After Effects, Photoshop, Git, Postman';
             } else if (command === 'apps') {
-                response = '🚀 Published / Release Apps: 1. Caloriq (Macro & Hydration Tracker - v1.0.0 APK Released) | 2. CRConnect (Campus Voting Platform)';
+                response = '🚀 Published: CRConnect (Campus Voting Platform - v1.2 APK Released) | 🛠️ In Development: Caloriq (Smart Macro & Hydration Tracker - In Active Progress)';
             } else if (command === 'projects') {
                 response = '1. Caloriq | 2. CRConnect-App | 3. OMNI_CALC | 4. EduTrack | (Live synced with GitHub)';
             } else if (command === 'vibe') {
