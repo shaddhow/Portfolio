@@ -1,839 +1,346 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mahabub Shaddhow | App Developer & Vibe Coder</title>
-    
-    <!-- Google Search Console Verification Tag -->
-    <meta name="google-site-verification" content="L2NKmZFFL5ox_UM64fVh4ycdWGpxggWup_-vPkFHk5M" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mahabub Shaddhow | App Developer & Vibe Coder</title>
 
-    <!-- Primary Meta Tags & SEO -->
-    <meta name="title" content="Mahabub Shaddhow | App Developer & Vibe Coder">
-    <meta name="description" content="Portfolio of Mahabub Shaddhow (Mahabub-A-Khoda Shaddha) - Mobile Application Developer, Java, Flutter & Software Engineer. CSE Student at BUBT.">
-    <meta name="keywords" content="Mahabub Shaddhow, Mahabub Shaddha, Mahabub-A-Khoda Shaddha, সাধ্য, App Developer, Flutter, BUBT, Caloriq, CRConnect, OMNI_CALC, EduTrack">
-    <meta name="author" content="Mahabub Shaddhow">
-    <link rel="canonical" href="https://shaddhow.github.io/Portfolio/">
+  <!-- Google Search Console Verification -->
+  <meta name="google-site-verification" content="L2NKmZFFL5ox_UM64fVh4ycdWGpxggWup_-vPkFHk5M">
 
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="profile">
-    <meta property="og:url" content="https://shaddhow.github.io/Portfolio/">
-    <meta property="og:title" content="Mahabub Shaddhow | App Developer & Vibe Coder">
-    <meta property="og:description" content="Building sleek mobile applications, intelligent software, and modern visual experiences.">
-    <meta property="og:image" content="https://github.com/shaddhow.png">
+  <!-- Primary Meta Tags & SEO -->
+  <meta name="title" content="Mahabub Shaddhow | App Developer & Vibe Coder">
+  <meta name="description" content="Portfolio of Mahabub Shaddhow (Mahabub-A-Khoda Shaddha) — Mobile Application Developer using Flutter, Kotlin, Java & Python. CSE student at BUBT.">
+  <meta name="keywords" content="Mahabub Shaddhow, Mahabub Shaddha, Mahabub-A-Khoda Shaddha, App Developer, Flutter, Kotlin, BUBT, Caloriq, CRConnect, OMNI_CALC, EduTrack, ExpenseTracker">
+  <meta name="author" content="Mahabub Shaddhow">
+  <link rel="canonical" href="https://shaddhow.github.io/Portfolio/">
+  <link rel="icon" type="image/webp" href="assets/shaddhow.webp">
 
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://shaddhow.github.io/Portfolio/">
-    <meta property="twitter:title" content="Mahabub Shaddhow | App Developer & Vibe Coder">
-    <meta property="twitter:description" content="Building sleek mobile applications, intelligent software, and modern visual experiences.">
-    <meta property="twitter:image" content="https://github.com/shaddhow.png">
+  <!-- Open Graph -->
+  <meta property="og:type" content="profile">
+  <meta property="og:url" content="https://shaddhow.github.io/Portfolio/">
+  <meta property="og:title" content="Mahabub Shaddhow | App Developer & Vibe Coder">
+  <meta property="og:description" content="Building sleek mobile applications, intelligent software, and modern visual experiences.">
+  <meta property="og:image" content="https://github.com/shaddhow.png">
 
-    <!-- Google Knowledge Graph Schema (JSON-LD) -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "@id": "https://www.wikidata.org/wiki/Q141987655",
-      "name": "Mahabub Shaddhow",
-      "alternateName": [
-        "Mahabub-A-Khoda Shaddha",
-        "Mahabub Shaddha",
-        "সাধ্য",
-        "Shaddhow"
-      ],
-      "url": "https://shaddhow.github.io/Portfolio/",
-      "image": "https://github.com/shaddhow.png",
-      "jobTitle": "Mobile Application Developer & Software Engineer",
-      "nationality": {
-        "@type": "Country",
-        "name": "Bangladesh"
-      },
-      "alumniOf": {
-        "@type": "CollegeOrUniversity",
-        "name": "Bangladesh University of Business and Technology (BUBT)"
-      },
-      "knowsLanguage": ["bn", "en"],
-      "sameAs": [
-        "https://www.wikidata.org/wiki/Q141987655",
-        "https://github.com/shaddhow",
-        "https://linkedin.com/in/mahabubshaddhow",
-        "https://facebook.com/mahabubshaddhow",
-        "https://instagram.com/shaddh0w"
-      ]
-    }
-    </script>
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:url" content="https://shaddhow.github.io/Portfolio/">
+  <meta property="twitter:title" content="Mahabub Shaddhow | App Developer & Vibe Coder">
+  <meta property="twitter:description" content="Building sleek mobile applications, intelligent software, and modern visual experiences.">
+  <meta property="twitter:image" content="https://github.com/shaddhow.png">
 
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- FontAwesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <!-- Google Fonts Inter & JetBrains Mono -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-    
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        neonCyan: '#00f3ff',
-                        neonPurple: '#8a2be2',
-                        neonPink: '#ff007f',
-                        neonGreen: '#10b981',
-                        glassBg: 'rgba(15, 23, 42, 0.65)',
-                        glassBorder: 'rgba(255, 255, 255, 0.12)',
-                        darkBg: '#0b0f19',
-                    },
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'monospace'],
-                    },
-                    animation: {
-                        'pulse-glow': 'pulseGlow 3s infinite alternate',
-                        'float': 'float 6s ease-in-out infinite',
-                    },
-                    keyframes: {
-                        pulseGlow: {
-                            '0%': { boxShadow: '0 0 15px rgba(0,243,255,0.2)' },
-                            '100%': { boxShadow: '0 0 30px rgba(138,43,226,0.6)' },
-                        },
-                        float: {
-                            '0%, 100%': { transform: 'translateY(0px)' },
-                            '50%': { transform: 'translateY(-10px)' },
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    
-    <style>
-        body {
-            background-color: #070a12;
-            color: #f8fafc;
-            font-family: 'Inter', sans-serif;
-            overflow-x: hidden;
-        }
+  <!-- Google Knowledge Graph Schema (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "@id": "https://www.wikidata.org/wiki/Q141987655",
+    "name": "Mahabub Shaddhow",
+    "alternateName": ["Mahabub-A-Khoda Shaddha", "Mahabub Shaddha", "সাধ্য", "Shaddhow"],
+    "url": "https://shaddhow.github.io/Portfolio/",
+    "image": "https://github.com/shaddhow.png",
+    "jobTitle": "Mobile Application Developer & Software Engineer",
+    "nationality": { "@type": "Country", "name": "Bangladesh" },
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "Bangladesh University of Business and Technology (BUBT)" },
+    "knowsLanguage": ["bn", "en"],
+    "sameAs": [
+      "https://www.wikidata.org/wiki/Q141987655",
+      "https://github.com/shaddhow",
+      "https://linkedin.com/in/mahabubshaddhow",
+      "https://facebook.com/mahabubshaddhow",
+      "https://instagram.com/shaddh0w"
+    ]
+  }
+  </script>
 
-        .glass-card {
-            background: rgba(15, 23, 42, 0.65);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
-        }
-
-        .glass-card:hover {
-            border-color: rgba(0, 243, 255, 0.4);
-            box-shadow: 0 10px 40px -10px rgba(0, 243, 255, 0.25);
-        }
-
-        .glass-nav {
-            background: rgba(7, 10, 18, 0.75);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-        }
-
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #070a12;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #1e293b;
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #00f3ff;
-        }
-
-        .gradient-text {
-            background: linear-gradient(135deg, #00f3ff 0%, #a855f7 50%, #ff007f 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        #bgCanvas {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 0;
-            pointer-events: none;
-        }
-    </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
-<body class="relative">
+<body>
+  <div id="prog"></div>
+  <div id="glow"></div>
+  <div class="aurora"><i></i><i></i><i></i></div>
 
-    <div class="fixed inset-0 pointer-events-none z-0">
-        <canvas id="bgCanvas"></canvas>
+  <header>
+    <div class="pill">
+      <a class="logo" href="#top"><img class="nav-av" src="assets/shaddhow.webp" alt="">Shaddhow</a>
+      <nav>
+        <a href="#about">About</a>
+        <a class="k" href="#projects">Projects</a>
+        <a href="#terminal">Terminal</a>
+        <a href="#github">GitHub</a>
+      </nav>
+      <button class="cmd-btn" id="cmdOpen" type="button" aria-label="Open command menu">⌘K</button>
+      <a class="btn sm k" href="#contact">Hire me</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="wrap hero">
+      <div>
+        <span class="live"><i class="dot"></i>Available for freelance work</span>
+        <h1>I’m Mahabub Shaddhow.<br>I build<br><span class="grad" id="type"></span></h1>
+        <p class="lead">Flutter, Kotlin, and Java mobile apps with clean, animated interfaces. Built fast with AI-assisted “vibe coding” and finished with a motion designer’s eye.</p>
+        <div class="cta">
+          <a class="btn" href="#projects">See my apps</a>
+          <a class="btn ghost" href="#contact">Start a project</a>
+        </div>
+      </div>
+
+      <div class="stage">
+        <div class="trio" id="trio">
+          <div class="dev l" id="hl" aria-hidden="true"><div class="gl"><img src="assets/edu-profile.webp" alt=""></div></div>
+          <div class="dev r" id="hr" aria-hidden="true"><div class="gl"><img src="assets/edu-reschedule.webp" alt=""></div></div>
+          <div class="dev c" id="hc" style="--pc:#2E8BFF"><div class="gl"><img src="assets/edu-routine.webp" alt="CRConnect: weekly class routine" style="opacity:1"><img alt="" style="opacity:0"></div></div>
+        </div>
+        <div class="hbar" role="group" aria-label="Choose an app">
+          <button class="apptab" data-app="cr" aria-pressed="true"><img src="assets/crconnect-logo.webp" alt="">CRConnect</button>
+          <button class="apptab" data-app="caloriq" aria-pressed="false"><img src="assets/caloriq-logo.webp" alt="">Caloriq</button>
+        </div>
+        <div class="cap" id="cap" aria-live="polite"></div>
+      </div>
     </div>
 
-    <nav class="fixed top-0 left-0 w-full z-50 glass-nav transition-all duration-300">
-        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-            <a href="#hero" class="text-xl font-bold font-mono tracking-wider flex items-center gap-2 group">
-                <span class="text-neonCyan">&lt;</span>
-                <span class="gradient-text">Shaddha</span>
-                <span class="text-neonPurple">/&gt;</span>
-            </a>
+    <div class="marq-wrap">
+      <div class="wrap marq-head"><span>Skills &amp; Daily Toolkit</span></div>
+      <div class="marq" aria-hidden="true"><div class="track" id="track"></div></div>
+    </div>
 
-            <div class="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-300">
-                <a href="#about" class="hover:text-neonCyan transition-colors">About</a>
-                <a href="#skills" class="hover:text-neonCyan transition-colors">Tech Stack</a>
-                <a href="#projects" class="hover:text-neonCyan transition-colors">Projects & Apps</a>
-                <a href="#terminal" class="hover:text-neonCyan transition-colors">Vibe Playground</a>
-                <a href="#contact" class="hover:text-neonCyan transition-colors">Contact</a>
+    <section id="about">
+      <div class="wrap">
+        <h2 class="rv">Engineer who also does motion design.</h2>
+        <div class="bento rv">
+          <div class="card s4 about-card">
+            <div class="profile-head">
+              <div class="avatar-ring"><img src="assets/shaddhow.webp" alt="Mahabub-A-Khoda Shaddha"></div>
+              <div>
+                <h3>Mahabub-A-Khoda Shaddha</h3>
+                <p class="sub">B.Sc. in CSE · BUBT &nbsp;•&nbsp; Dhaka, Bangladesh</p>
+              </div>
             </div>
+            <p>Computer Science &amp; Engineering student at Bangladesh University of Business and Technology (BUBT). Passionate about Data Structures, Algorithms, and turning ideas into working mobile apps quickly—combining AI-assisted “vibe coding” with motion design in Figma and After Effects.</p>
+            <ul class="facts">
+              <li><b>Focus:</b> Cross-Platform &amp; Native Mobile Apps (Flutter, Kotlin, Java)</li>
+              <li><b>Methodology:</b> Vibe Coding &amp; AI-Driven Prototyping</li>
+              <li><b>Languages:</b> Bengali (Native), English</li>
+            </ul>
+            <div class="chips">
+              <span>Flutter</span><span>Dart</span><span>Kotlin</span><span>Java</span><span>C++</span><span>Python</span><span>Git</span><span>Postman</span><span>Figma</span><span>After Effects</span><span>Photoshop</span><span>Illustrator</span>
+            </div>
+          </div>
 
-            <a href="https://github.com/shaddhow" target="_blank" class="hidden md:inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-mono font-semibold bg-slate-800/80 hover:bg-slate-700 text-neonCyan border border-neonCyan/30 hover:border-neonCyan transition-all shadow-lg hover:shadow-neonCyan/20">
-                <i class="fab fa-github text-sm"></i> GitHub Profile
-            </a>
+          <div class="card s2 side-card">
+            <div>
+              <p>Local time in Dhaka (UTC+6)</p>
+              <div class="clock" id="clock">--:--:--</div>
+              <p>Usually replies within a day.</p>
+            </div>
+            <div class="mini-meta">
+              <div class="mini-row"><span>Status</span><b class="ok">Open to work</b></div>
+              <div class="mini-row"><span>Shipping</span><b>CRConnect v1.3.1</b></div>
+              <div class="mini-row"><span>Building</span><b>Caloriq (Flutter)</b></div>
+            </div>
+            <button class="btn sm ghost copy-btn" id="copyMailBtn" type="button">Copy email</button>
+          </div>
 
-            <button id="menuToggle" class="md:hidden text-slate-300 hover:text-neonCyan text-2xl focus:outline-none">
-                <i class="fas fa-bars"></i>
-            </button>
+          <div class="card award s3">
+            <div class="award-top">
+              <span class="award-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>1st Place · Tech Fusion Fest</span>
+            </div>
+            <h3>“Art of Perfection” ad-making challenge</h3>
+            <p>Won for video storytelling, kinetic typography, and design precision—bringing the same motion-first polish into mobile app interfaces.</p>
+            <div class="award-tags">
+              <span>After Effects</span><span>Motion Design</span><span>Visual Storytelling</span><span>UI Animation</span>
+            </div>
+          </div>
+
+          <div class="card s3" id="github">
+            <div class="gh-head">
+              <h3>Live from GitHub</h3>
+              <a class="gh-link" href="https://github.com/shaddhow" target="_blank" rel="noopener">@shaddhow ↗</a>
+            </div>
+            <div class="stats">
+              <div><b id="nrepo">–</b><span>public repos</span></div>
+              <div><b id="nfol">–</b><span>followers</span></div>
+              <div><b id="nstar">–</b><span>total stars</span></div>
+            </div>
+            <ul class="repos" id="repos">
+              <li><a href="https://github.com/shaddhow" target="_blank" rel="noopener"><span>Open my GitHub profile</span><em>github.com/shaddhow</em></a></li>
+            </ul>
+          </div>
         </div>
-
-        <div id="mobileMenu" class="hidden md:hidden glass-card mx-4 my-2 p-6 rounded-2xl flex flex-col space-y-4 text-center font-medium">
-            <a href="#about" class="mobile-link text-slate-300 hover:text-neonCyan">About</a>
-            <a href="#skills" class="mobile-link text-slate-300 hover:text-neonCyan">Tech Stack</a>
-            <a href="#projects" class="mobile-link text-slate-300 hover:text-neonCyan">Projects & Apps</a>
-            <a href="#terminal" class="mobile-link text-slate-300 hover:text-neonCyan">Vibe Playground</a>
-            <a href="#contact" class="mobile-link text-slate-300 hover:text-neonCyan">Contact</a>
-            <a href="https://github.com/shaddhow" target="_blank" class="inline-flex justify-center items-center gap-2 px-4 py-2 rounded-xl text-xs font-mono font-semibold bg-neonCyan/10 text-neonCyan border border-neonCyan/40">
-                <i class="fab fa-github"></i> GitHub Profile
-            </a>
+        <div class="bento rv" style="margin-top:16px">
+          <div class="card s2">
+            <h3>Core Engineering</h3>
+            <p>Mobile &amp; systems languages I build with daily.</p>
+            <div class="chips"><span>Flutter</span><span>Dart</span><span>Kotlin</span><span>Java</span><span>C++</span><span>Python</span></div>
+          </div>
+          <div class="card s2">
+            <h3>Workflow &amp; Vibe Tools</h3>
+            <p>Rapid prototyping, API testing, and version control.</p>
+            <div class="chips"><span>AI Prompting</span><span>Vibe Coding</span><span>Git &amp; GitHub</span><span>Firebase</span><span>Postman</span></div>
+          </div>
+          <div class="card s2">
+            <h3>Creative &amp; Motion</h3>
+            <p>Visual storytelling, UI craft, and micro-interactions.</p>
+            <div class="chips"><span>Figma</span><span>After Effects</span><span>Photoshop</span><span>Illustrator</span><span>Canva</span></div>
+          </div>
         </div>
-    </nav>
-
-    <section id="hero" class="relative flex items-center justify-center pt-32 pb-12 px-6 z-10">
-        <div class="max-w-5xl mx-auto text-center space-y-8">
-            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card text-xs md:text-sm font-mono text-neonCyan border border-neonCyan/30 animate-pulse-glow">
-                <span class="w-2 h-2 rounded-full bg-neonCyan animate-ping"></span>
-                Available for Freelance & Innovative Collaborations
-            </div>
-
-            <h1 class="text-4xl md:text-7xl font-extrabold tracking-tight">
-                Hi, I'm <span class="gradient-text">Mahabub Shaddha</span>
-            </h1>
-
-            <div class="text-xl md:text-3xl font-mono text-slate-300 h-10 flex items-center justify-center">
-                <span id="typingElement" class="border-r-2 border-neonCyan pr-1"></span>
-            </div>
-
-            <p class="max-w-2xl mx-auto text-slate-400 text-base md:text-lg leading-relaxed">
-                Building sleek mobile applications, intelligent software, and modern visual experiences with AI, precision, and vibe coding speed.
-            </p>
-
-            <div class="flex flex-wrap justify-center gap-4 pt-4">
-                <a href="#projects" class="px-6 py-3.5 rounded-xl font-semibold text-sm bg-gradient-to-r from-cyan-500 to-purple-600 hover:from-cyan-400 hover:to-purple-500 text-white shadow-lg shadow-cyan-500/20 hover:shadow-cyan-500/40 transition-all flex items-center gap-2">
-                    <i class="fas fa-rocket"></i> Explore Apps
-                </a>
-                <a href="#contact" class="px-6 py-3.5 rounded-xl font-semibold text-sm glass-card hover:bg-slate-800 text-slate-200 border border-slate-700 hover:border-neonCyan transition-all flex items-center gap-2">
-                    <i class="fas fa-paper-plane"></i> Contact Me
-                </a>
-                <a href="https://github.com/shaddhow" target="_blank" class="px-6 py-3.5 rounded-xl font-semibold text-sm glass-card hover:bg-slate-800 text-slate-200 border border-slate-700 hover:border-neonPurple transition-all flex items-center gap-2 font-mono">
-                    <i class="fab fa-github text-neonCyan"></i> github/shaddhow
-                </a>
-            </div>
-
-            <div class="pt-12 flex justify-center items-center gap-8 text-2xl text-slate-400">
-                <a href="https://github.com/shaddhow" target="_blank" class="hover:text-neonCyan transition-colors"><i class="fab fa-github"></i></a>
-                <a href="https://linkedin.com/in/mahabubshaddhow" target="_blank" class="hover:text-neonCyan transition-colors"><i class="fab fa-linkedin"></i></a>
-                <a href="https://facebook.com/mahabubshaddhow" target="_blank" class="hover:text-neonCyan transition-colors"><i class="fab fa-facebook"></i></a>
-                <a href="mailto:mahbubshaddhow@gmail.com" class="hover:text-neonCyan transition-colors"><i class="fas fa-envelope"></i></a>
-            </div>
-        </div>
+      </div>
     </section>
 
-    <section id="about" class="pt-6 pb-20 px-6 relative z-10 max-w-6xl mx-auto">
-        <div class="text-center space-y-3 mb-16">
-            <h2 class="text-3xl md:text-4xl font-bold tracking-tight">About <span class="gradient-text">Me</span></h2>
-            <p class="text-slate-400 text-sm md:text-base font-mono">&lt; engineering + creativity &gt;</p>
-        </div>
-
-        <div class="grid md:grid-cols-2 gap-8">
-            <div class="glass-card p-8 rounded-3xl space-y-6 relative overflow-hidden group">
-                <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-neonCyan/10 rounded-full blur-3xl group-hover:bg-neonCyan/20 transition-all"></div>
-                
-                <div class="w-14 h-14 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-neonCyan text-2xl">
-                    <i class="fas fa-graduation-cap"></i>
-                </div>
-                
-                <h3 class="text-2xl font-bold text-slate-100">Academic & Tech Vision</h3>
-                <p class="text-slate-300 leading-relaxed text-sm md:text-base">
-                    Currently pursuing Computer Science & Engineering (CSE) at <span class="text-neonCyan font-semibold">Bangladesh University of Business and Technology (BUBT)</span>. Driven by a deep passion for Data Structures, Algorithms, and rapid software prototyping.
-                </p>
-
-                <ul class="space-y-3 text-sm text-slate-300 font-mono">
-                    <li class="flex items-center gap-3">
-                        <i class="fas fa-check-circle text-neonCyan"></i>
-                        <span>Focus: Cross-Platform & Native Mobile Apps</span>
-                    </li>
-                    <li class="flex items-center gap-3">
-                        <i class="fas fa-check-circle text-neonCyan"></i>
-                        <span>Methodology: Vibe Coding & AI-Driven Development</span>
-                    </li>
-                    <li class="flex items-center gap-3">
-                        <i class="fas fa-check-circle text-neonCyan"></i>
-                        <span>Core Languages: Java, C++, Python, Dart</span>
-                    </li>
-                </ul>
+    <section id="projects">
+      <div class="wrap">
+        <h2 class="rv">Apps I’ve built</h2>
+        <div class="apps rv">
+          <article class="card app featured" style="--a:#2E8BFF">
+            <div>
+              <img class="lg" src="assets/crconnect-logo.webp" alt="CRConnect logo">
+              <h3>CRConnect</h3>
+              <div class="tag live-tag"><i class="dot"></i>Officially Released · v1.3.1</div>
+              <p>Flagship native Android platform for BUBT students &amp; faculty. Digitizes CR elections with anti-dual-voting security, weekly class routines, one-week class rescheduling, and CGPA/advisor tracking in a dark glass UI designed in Figma.</p>
+              <div class="chips"><span>Kotlin</span><span>Java</span><span>Android SDK</span><span>Firebase</span><span>Figma</span></div>
+              <div class="links">
+                <a class="btn sm" href="https://github.com/shaddhow/CRConnect-App/releases/latest" target="_blank" rel="noopener">Download APK (v1.3.1)</a>
+                <a class="btn sm ghost" href="https://github.com/shaddhow/CRConnect-App" target="_blank" rel="noopener">Source code</a>
+              </div>
             </div>
-
-            <div class="glass-card p-8 rounded-3xl space-y-6 relative overflow-hidden group">
-                <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-neonPurple/10 rounded-full blur-3xl group-hover:bg-neonPurple/20 transition-all"></div>
-                
-                <div class="w-14 h-14 rounded-2xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-neonPurple text-2xl">
-                    <i class="fas fa-award"></i>
-                </div>
-                
-                <h3 class="text-2xl font-bold text-slate-100">Creative & Achievements</h3>
-                <p class="text-slate-300 leading-relaxed text-sm md:text-base">
-                    Combining computational logic with video editing and motion design. I craft engaging user interactions and sleek visual content.
-                </p>
-
-                <div class="p-4 rounded-2xl bg-slate-900/80 border border-purple-500/30 space-y-2">
-                    <div class="flex items-center gap-2 text-neonPurple font-bold text-sm">
-                        <i class="fas fa-trophy"></i>
-                        <span>Champion Title</span>
-                    </div>
-                    <h4 class="font-semibold text-slate-200">"Art of Perfection" - Ad Making Challenge</h4>
-                    <p class="text-xs text-slate-400">Awarded 1st place @ Tech Fusion Fest for video storytelling and design precision.</p>
-                </div>
+            <div class="strip">
+              <div class="dev"><div class="gl"><img src="assets/edu-routine.webp" alt="CRConnect weekly class routine" loading="lazy" width="480" height="1070"></div></div>
+              <div class="dev"><div class="gl"><img src="assets/edu-reschedule.webp" alt="CRConnect reschedule a class" loading="lazy" width="480" height="1070"></div></div>
+              <div class="dev"><div class="gl"><img src="assets/edu-academics.webp" alt="CRConnect academic overview" loading="lazy" width="480" height="1070"></div></div>
+              <div class="dev"><div class="gl"><img src="assets/edu-profile.webp" alt="CRConnect student profile" loading="lazy" width="480" height="1070"></div></div>
             </div>
+          </article>
+
+          <article class="card app" style="--a:#C7F36B">
+            <div>
+              <img class="lg" src="assets/caloriq-logo.webp" alt="Caloriq logo">
+              <h3>Caloriq</h3>
+              <div class="tag wip">In development</div>
+              <p>Intelligent calorie, macro, and water tracker. See your daily budget at a glance, log meals, hydration, and weight, and keep a streak going. Features a custom-drawn curved floating dock and dynamic TDEE calculation using the Mifflin-St Jeor formula.</p>
+              <div class="chips"><span>Flutter 3</span><span>Dart</span><span>Material 3</span><span>Provider</span></div>
+              <div class="links"><a href="https://github.com/shaddhow/Caloriq" target="_blank" rel="noopener">Follow on GitHub</a></div>
+            </div>
+            <div class="strip">
+              <div class="dev"><div class="gl"><img src="assets/caloriq-splash.webp" alt="Caloriq splash screen" loading="lazy" width="480" height="1070"></div></div>
+              <div class="dev"><div class="gl"><img src="assets/caloriq-signin.webp" alt="Caloriq sign in screen" loading="lazy" width="480" height="1070"></div></div>
+              <div class="dev"><div class="gl"><img src="assets/caloriq-home.webp" alt="Caloriq home screen" loading="lazy" width="480" height="1070"></div></div>
+            </div>
+          </article>
+
+          <div class="wipgrid">
+            <article class="card wip" style="--a:#8B5CF6">
+              <img class="lg" src="assets/omnicalc-logo.svg" alt="OMNI_CALC logo">
+              <h3>OMNI_CALC</h3>
+              <div class="tag wip">In progress</div>
+              <p>Scientific calculator with a glassmorphism interface, 3D neumorphic micro-interactions, and a custom mathematical expression parser.</p>
+              <div class="chips"><span>Flutter</span><span>Dart</span><span>Math parser</span></div>
+              <div class="build"></div>
+              <div class="soon">Building now. Screens coming soon.</div>
+              <div class="links"><a href="https://github.com/shaddhow/OMNI_CALC" target="_blank" rel="noopener">View repository</a></div>
+            </article>
+
+            <article class="card wip" style="--a:#FF5C7A">
+              <img class="lg" src="assets/edutrack-logo.webp" alt="EduTrack logo">
+              <h3>EduTrack</h3>
+              <div class="tag wip">In progress</div>
+              <p>Modern Python desktop companion for student records, CGPA calculations, academic trajectory tools, advising analytics, and PDF reports.</p>
+              <div class="chips"><span>Python</span><span>CustomTkinter</span><span>SQLite</span></div>
+              <div class="build"></div>
+              <div class="soon">Building now. Screens coming soon.</div>
+              <div class="links"><a href="https://github.com/shaddhow/EduTrack" target="_blank" rel="noopener">View repository</a></div>
+            </article>
+
+            <article class="card wip" style="--a:#2DD4AA">
+              <img class="lg" src="assets/expensetracker-logo.svg" alt="ExpenseTracker logo">
+              <h3>ExpenseTracker</h3>
+              <div class="tag wip">In progress</div>
+              <p>Personal expense tracking Android application built with Kotlin for fast daily budgeting and spending insights.</p>
+              <div class="chips"><span>Kotlin</span><span>Android SDK</span></div>
+              <div class="build"></div>
+              <div class="soon">Building now. Screens coming soon.</div>
+              <div class="links"><a href="https://github.com/shaddhow/ExpenseTracker" target="_blank" rel="noopener">View repository</a></div>
+            </article>
+          </div>
         </div>
+      </div>
     </section>
 
-    <section id="skills" class="py-20 px-6 relative z-10 max-w-6xl mx-auto">
-        <div class="text-center space-y-3 mb-16">
-            <h2 class="text-3xl md:text-4xl font-bold tracking-tight">Tech Stack & <span class="gradient-text">Creative Suite</span></h2>
-            <p class="text-slate-400 text-sm md:text-base font-mono">Tools, Frameworks & Software powering my workflow</p>
+    <section id="terminal">
+      <div class="wrap">
+        <h2 class="rv">Vibe Terminal</h2>
+        <div class="card term rv">
+          <div class="term-bar">
+            <div class="term-dots"><i></i><i></i><i></i></div>
+            <span>shaddha@vibe-terminal: ~</span>
+            <span class="term-hint">interactive</span>
+          </div>
+          <div class="term-out" id="termOut" aria-live="polite">
+            <p class="tm-mute">Welcome to Mahabub Shaddha’s Vibe Coding Sandbox [v2.0].</p>
+            <p class="tm-mute">Type <b>help</b> below or click a quick command.</p>
+          </div>
+          <form class="term-in" id="termForm">
+            <span>$</span>
+            <input id="termCmd" type="text" placeholder="Type bio, skills, apps, vibe, or clear…" autocomplete="off" aria-label="Terminal command">
+          </form>
+          <div class="term-actions">
+            <button type="button" data-cmd="bio">bio</button>
+            <button type="button" data-cmd="skills">skills</button>
+            <button type="button" data-cmd="apps">apps</button>
+            <button type="button" data-cmd="vibe">vibe-quote</button>
+            <button type="button" data-cmd="clear">clear</button>
+          </div>
         </div>
-
-        <div class="grid md:grid-cols-3 gap-8">
-            <div class="glass-card p-6 rounded-3xl space-y-6">
-                <h3 class="text-lg font-bold text-slate-200 flex items-center gap-2 border-b border-slate-800 pb-3">
-                    <i class="fas fa-mobile-alt text-neonCyan"></i> Mobile & Software
-                </h3>
-                <div class="grid grid-cols-2 gap-4">
-                    <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800 hover:border-neonCyan transition-all flex items-center gap-3">
-                        <i class="fab fa-flutter text-cyan-400 text-xl"></i>
-                        <span class="text-xs font-semibold text-slate-300">Flutter</span>
-                    </div>
-                    <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800 hover:border-neonCyan transition-all flex items-center gap-3">
-                        <i class="fab fa-java text-orange-400 text-xl"></i>
-                        <span class="text-xs font-semibold text-slate-300">Java</span>
-                    </div>
-                    <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800 hover:border-neonCyan transition-all flex items-center gap-3">
-                        <i class="fas fa-code text-blue-400 text-xl"></i>
-                        <span class="text-xs font-semibold text-slate-300">C++</span>
-                    </div>
-                    <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800 hover:border-neonCyan transition-all flex items-center gap-3">
-                        <i class="fab fa-python text-yellow-400 text-xl"></i>
-                        <span class="text-xs font-semibold text-slate-300">Python</span>
-                    </div>
-                    <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800 hover:border-neonCyan transition-all flex items-center gap-3">
-                        <i class="fab fa-android text-green-400 text-xl"></i>
-                        <span class="text-xs font-semibold text-slate-300">Android</span>
-                    </div>
-                    <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800 hover:border-neonCyan transition-all flex items-center gap-3">
-                        <i class="fas fa-cube text-purple-400 text-xl"></i>
-                        <span class="text-xs font-semibold text-slate-300">Dart</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="glass-card p-6 rounded-3xl space-y-6">
-                <h3 class="text-lg font-bold text-slate-200 flex items-center gap-2 border-b border-slate-800 pb-3">
-                    <i class="fas fa-bolt text-neonPurple"></i> Workflow & Vibe Tools
-                </h3>
-                <div class="grid grid-cols-2 gap-4">
-                    <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800 hover:border-neonPurple transition-all flex items-center gap-3">
-                        <i class="fab fa-git-alt text-red-500 text-xl"></i>
-                        <span class="text-xs font-semibold text-slate-300">Git</span>
-                    </div>
-                    <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800 hover:border-neonPurple transition-all flex items-center gap-3">
-                        <i class="fab fa-github text-slate-300 text-xl"></i>
-                        <span class="text-xs font-semibold text-slate-300">GitHub</span>
-                    </div>
-                    <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800 hover:border-neonPurple transition-all flex items-center gap-3">
-                        <i class="fas fa-laptop-code text-blue-400 text-xl"></i>
-                        <span class="text-xs font-semibold text-slate-300">VS Code</span>
-                    </div>
-                    <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800 hover:border-neonPurple transition-all flex items-center gap-3">
-                        <i class="fas fa-paper-plane text-orange-500 text-xl"></i>
-                        <span class="text-xs font-semibold text-slate-300">Postman</span>
-                    </div>
-                    <div class="col-span-2 p-3 rounded-xl bg-slate-900/60 border border-slate-800 hover:border-neonPurple transition-all flex items-center gap-3">
-                        <i class="fas fa-robot text-neonCyan text-xl"></i>
-                        <span class="text-xs font-semibold text-slate-300">AI Prompting & Vibe Prototyping</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="glass-card p-6 rounded-3xl space-y-6">
-                <h3 class="text-lg font-bold text-slate-200 flex items-center gap-2 border-b border-slate-800 pb-3">
-                    <i class="fas fa-paint-brush text-neonPink"></i> Creative & Design
-                </h3>
-                <div class="grid grid-cols-2 gap-4">
-                    <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800 hover:border-neonPink transition-all flex items-center gap-3">
-                        <i class="fas fa-video text-purple-400 text-xl"></i>
-                        <span class="text-xs font-semibold text-slate-300">After Effects</span>
-                    </div>
-                    <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800 hover:border-neonPink transition-all flex items-center gap-3">
-                        <i class="fas fa-image text-blue-500 text-xl"></i>
-                        <span class="text-xs font-semibold text-slate-300">Photoshop</span>
-                    </div>
-                    <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800 hover:border-neonPink transition-all flex items-center gap-3">
-                        <i class="fas fa-pen-nib text-amber-500 text-xl"></i>
-                        <span class="text-xs font-semibold text-slate-300">Illustrator</span>
-                    </div>
-                    <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800 hover:border-neonPink transition-all flex items-center gap-3">
-                        <i class="fab fa-figma text-pink-400 text-xl"></i>
-                        <span class="text-xs font-semibold text-slate-300">Figma</span>
-                    </div>
-                    <div class="col-span-2 p-3 rounded-xl bg-slate-900/60 border border-slate-800 hover:border-neonPink transition-all flex items-center gap-3">
-                        <i class="fas fa-palette text-teal-400 text-xl"></i>
-                        <span class="text-xs font-semibold text-slate-300">Canva & Visual Assets</span>
-                    </div>
-                </div>
-            </div>
-        </div>
+      </div>
     </section>
 
-    <!-- PROJECTS & APPLICATIONS SECTION -->
-    <section id="projects" class="py-20 px-6 relative z-10 max-w-6xl mx-auto space-y-16">
-        
-        <div class="space-y-6">
-            <div class="text-center md:text-left space-y-2 border-b border-slate-800/80 pb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
-                <div>
-                    <h2 class="text-3xl md:text-4xl font-bold tracking-tight">Featured <span class="gradient-text">Projects & Apps</span></h2>
-                </div>
-                <p class="text-slate-400 text-xs md:text-sm font-mono max-w-md">Mobile applications and intelligent software solutions built with precision and modern UI architecture.</p>
-            </div>
-
-            <div class="grid md:grid-cols-2 gap-8">
-                <!-- 1. CRConnect (Officially Released App) -->
-                <div class="glass-card rounded-3xl overflow-hidden flex flex-col justify-between group border-purple-500/30 hover:border-purple-400 transition-all shadow-xl hover:shadow-purple-500/10">
-                    <div class="p-6 md:p-8 space-y-5">
-                        <div class="flex justify-between items-center">
-                            <span class="px-3 py-1 rounded-full text-xs font-mono bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-semibold flex items-center gap-1.5">
-                                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span> Released v1.2
-                            </span>
-                            <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-purple-500/10 text-purple-300 border border-purple-500/30">
-                                Campus Voting & Security
-                            </span>
-                        </div>
-                        <div>
-                            <h3 class="text-2xl md:text-3xl font-extrabold text-slate-100 group-hover:text-neonPurple transition-colors flex items-center gap-3">
-                                CRConnect
-                            </h3>
-                            <p class="text-slate-300 text-sm leading-relaxed mt-2">
-                                Campus voting and CR management platform featuring dark glassmorphic Figma aesthetics, anti-dual-voting tamper resistance, and instant vote aggregation algorithms.
-                            </p>
-                        </div>
-                        <div class="flex flex-wrap gap-2 pt-1">
-                            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-800 text-slate-300">Java</span>
-                            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-800 text-slate-300">Android SDK</span>
-                            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-800 text-slate-300">Figma UI</span>
-                            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-800 text-slate-300">Security Layer</span>
-                        </div>
-                    </div>
-                    <div class="p-6 md:p-8 pt-0 flex flex-wrap gap-3">
-                        <a href="https://github.com/shaddhow/CRConnect-App" target="_blank" class="flex-1 min-w-[140px] py-3 rounded-xl font-mono text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 hover:border-neonPurple transition-all flex items-center justify-center gap-2">
-                            <i class="fab fa-github text-sm"></i> Source Code
-                        </a>
-                        <a href="https://github.com/shaddhow/CRConnect-App/releases" target="_blank" class="flex-1 min-w-[140px] py-3 rounded-xl font-mono text-xs font-semibold bg-gradient-to-r from-purple-600 to-pink-600 hover:opacity-90 text-white shadow-lg transition-all flex items-center justify-center gap-2">
-                            <i class="fas fa-download text-sm"></i> Download Release
-                        </a>
-                    </div>
-                </div>
-
-                <!-- 2. Caloriq (In Active Development) -->
-                <div class="glass-card rounded-3xl overflow-hidden flex flex-col justify-between group border-cyan-500/30 hover:border-cyan-400 transition-all shadow-xl hover:shadow-cyan-500/10">
-                    <div class="p-6 md:p-8 space-y-5">
-                        <div class="flex justify-between items-center">
-                            <span class="px-3 py-1 rounded-full text-xs font-mono bg-amber-500/10 text-amber-400 border border-amber-500/30 font-semibold flex items-center gap-1.5">
-                                <i class="fas fa-tools text-xs"></i> In Active Development
-                            </span>
-                            <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-800/90 text-slate-400 border border-slate-700">
-                                Pre-Release / WIP
-                            </span>
-                        </div>
-                        <div>
-                            <h3 class="text-2xl md:text-3xl font-extrabold text-slate-100 group-hover:text-neonCyan transition-colors flex items-center gap-3">
-                                Caloriq
-                            </h3>
-                            <p class="text-slate-300 text-sm leading-relaxed mt-2">
-                                Smart calorie, macronutrient, and hydration tracking application. Currently engineering custom-painted cubic bezier dock navigation, Mifflin-St Jeor TDEE engine, and vector Q logo.
-                            </p>
-                        </div>
-                        <div class="flex flex-wrap gap-2 pt-1">
-                            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-800 text-slate-300">Flutter 3.x</span>
-                            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-800 text-slate-300">Dart</span>
-                            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-800 text-slate-300">Material 3 Bento</span>
-                            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-800 text-slate-300">CustomPainter</span>
-                            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-800 text-slate-300">Provider State</span>
-                        </div>
-                    </div>
-                    <div class="p-6 md:p-8 pt-0 flex flex-wrap gap-3">
-                        <a href="https://github.com/shaddhow/Caloriq" target="_blank" class="w-full py-3 rounded-xl font-mono text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-neonCyan border border-slate-700 hover:border-neonCyan transition-all flex items-center justify-center gap-2">
-                            <i class="fab fa-github text-sm"></i> Track Development on GitHub <i class="fas fa-arrow-right text-xs"></i>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- 3. OMNI_CALC (Scientific Calculator) -->
-                <div class="glass-card rounded-3xl overflow-hidden flex flex-col justify-between group">
-                    <div class="p-6 md:p-8 space-y-5">
-                        <div class="flex justify-between items-center">
-                            <span class="px-3 py-1 rounded-full text-xs font-mono bg-pink-500/10 text-neonPink border border-pink-500/30">
-                                Flutter App
-                            </span>
-                            <a href="https://github.com/shaddhow/OMNI_CALC" target="_blank" class="text-slate-400 hover:text-neonPink transition-colors text-xl">
-                                <i class="fab fa-github"></i>
-                            </a>
-                        </div>
-                        <div>
-                            <h3 class="text-2xl md:text-3xl font-extrabold text-slate-100 group-hover:text-neonPink transition-colors">
-                                OMNI_CALC
-                            </h3>
-                            <p class="text-slate-300 text-sm leading-relaxed mt-2">
-                                Production-grade scientific calculator with hyper-modern glassmorphic UI, 3D micro-interactions, and mathematical parsing engine.
-                            </p>
-                        </div>
-                        <div class="flex flex-wrap gap-2 pt-1">
-                            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-800 text-slate-300">Flutter</span>
-                            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-800 text-slate-300">Dart</span>
-                            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-800 text-slate-300">Math Parser</span>
-                        </div>
-                    </div>
-                    <div class="p-6 md:p-8 pt-0 flex flex-wrap gap-3">
-                        <a href="https://github.com/shaddhow/OMNI_CALC" target="_blank" class="w-full py-3 rounded-xl font-mono text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 hover:border-neonPink transition-all flex items-center justify-center gap-2">
-                            View Repository <i class="fas fa-arrow-right text-xs"></i>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- 4. EduTrack (Academic Workflow Tracker) -->
-                <div class="glass-card rounded-3xl overflow-hidden flex flex-col justify-between group">
-                    <div class="p-6 md:p-8 space-y-5">
-                        <div class="flex justify-between items-center">
-                            <span class="px-3 py-1 rounded-full text-xs font-mono bg-amber-500/10 text-amber-400 border border-amber-500/30">
-                                Academic Tracker
-                            </span>
-                            <a href="https://github.com/shaddhow/EduTrack" target="_blank" class="text-slate-400 hover:text-amber-400 transition-colors text-xl">
-                                <i class="fab fa-github"></i>
-                            </a>
-                        </div>
-                        <div>
-                            <h3 class="text-2xl md:text-3xl font-extrabold text-slate-100 group-hover:text-amber-400 transition-colors">
-                                EduTrack
-                            </h3>
-                            <p class="text-slate-300 text-sm leading-relaxed mt-2">
-                                Academic task tracker and student workflow optimization platform designed for smart grade management & scheduling.
-                            </p>
-                        </div>
-                        <div class="flex flex-wrap gap-2 pt-1">
-                            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-800 text-slate-300">Python</span>
-                            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-800 text-slate-300">Workflow UI</span>
-                        </div>
-                    </div>
-                    <div class="p-6 md:p-8 pt-0 flex flex-wrap gap-3">
-                        <a href="https://github.com/shaddhow/EduTrack" target="_blank" class="w-full py-3 rounded-xl font-mono text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 hover:border-amber-400 transition-all flex items-center justify-center gap-2">
-                            View Repository <i class="fas fa-arrow-right text-xs"></i>
-                        </a>
-                    </div>
-                </div>
-            </div>
+    <section id="contact" class="contact">
+      <div class="wrap">
+        <h2 class="rv">Have an app idea?</h2>
+        <p class="rv">Tell me what you want to build and I’ll reply by email.</p>
+        <div class="cta rv" style="justify-content:center">
+          <a class="btn" href="mailto:mahbubshaddhow@gmail.com?subject=Project%20inquiry">Email me</a>
+          <button class="btn ghost copy-inline" id="copyMailBtn2" type="button">Copy email</button>
         </div>
-
+        <div class="socials rv">
+          <a class="soc" href="https://github.com/shaddhow" target="_blank" rel="noopener">GitHub ↗</a>
+          <a class="soc" href="https://linkedin.com/in/mahabubshaddhow" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a class="soc" href="https://facebook.com/mahabubshaddhow" target="_blank" rel="noopener">Facebook ↗</a>
+          <a class="soc" href="https://instagram.com/shaddh0w" target="_blank" rel="noopener">Instagram ↗</a>
+        </div>
+      </div>
     </section>
+  </main>
 
-    <section id="terminal" class="py-20 px-6 relative z-10 max-w-4xl mx-auto">
-        <div class="text-center space-y-3 mb-12">
-            <h2 class="text-3xl md:text-4xl font-bold tracking-tight">Interactive <span class="gradient-text">Vibe Terminal</span></h2>
-            <p class="text-slate-400 text-sm md:text-base font-mono">Test commands or generate AI vibe prompts live</p>
-        </div>
+  <footer>
+    <div class="wrap">© 2026 Mahabub-A-Khoda Shaddha. CSE student at BUBT, app developer, creative.</div>
+  </footer>
 
-        <div class="glass-card rounded-2xl overflow-hidden border border-slate-700 font-mono text-xs md:text-sm shadow-2xl">
-            <div class="bg-slate-900/90 px-4 py-3 flex items-center justify-between border-b border-slate-800">
-                <div class="flex items-center space-x-2">
-                    <span class="w-3 h-3 rounded-full bg-red-500 inline-block"></span>
-                    <span class="w-3 h-3 rounded-full bg-yellow-500 inline-block"></span>
-                    <span class="w-3 h-3 rounded-full bg-green-500 inline-block"></span>
-                </div>
-                <span class="text-slate-400 text-xs font-semibold">shaddha@vibe-terminal: ~</span>
-                <span class="text-neonCyan text-xs"><i class="fas fa-terminal"></i></span>
-            </div>
+  <!-- Screenshot Lightbox -->
+  <div class="modal" id="lb" hidden role="dialog" aria-modal="true" aria-label="App screen preview">
+    <div class="lb-box">
+      <button class="lb-close" id="lbClose" type="button" aria-label="Close preview">✕</button>
+      <button class="lb-nav prev" id="lbPrev" type="button" aria-label="Previous screen">‹</button>
+      <div class="dev lb-dev"><div class="gl"><img id="lbImg" alt=""></div></div>
+      <button class="lb-nav next" id="lbNext" type="button" aria-label="Next screen">›</button>
+      <p class="lb-cap" id="lbCap"></p>
+    </div>
+  </div>
 
-            <div class="p-6 space-y-4 bg-slate-950/80 min-h-[260px] max-h-[350px] overflow-y-auto" id="terminalOutput">
-                <p class="text-slate-400">Welcome to Mahabub Shaddha's Vibe Coding Sandbox [v1.0.4]</p>
-                <p class="text-slate-500">Type <span class="text-neonCyan">'help'</span> for available commands or click quick actions below.</p>
-            </div>
+  <!-- Spotlight Command Palette -->
+  <div class="modal" id="cmd" hidden role="dialog" aria-modal="true" aria-label="Command palette">
+    <div class="cmd-box">
+      <input id="cmdIn" type="text" placeholder="Type a command or search…" autocomplete="off" aria-label="Search commands">
+      <ul id="cmdList" role="listbox"></ul>
+    </div>
+  </div>
 
-            <div class="bg-slate-900/60 p-3 border-t border-slate-800 flex flex-wrap gap-2">
-                <button onclick="runCommand('bio')" class="px-3 py-1 rounded bg-slate-800 hover:bg-slate-700 text-neonCyan text-xs">cmd: bio</button>
-                <button onclick="runCommand('skills')" class="px-3 py-1 rounded bg-slate-800 hover:bg-slate-700 text-neonPurple text-xs">cmd: skills</button>
-                <button onclick="runCommand('apps')" class="px-3 py-1 rounded bg-slate-800 hover:bg-slate-700 text-emerald-400 text-xs">cmd: apps</button>
-                <button onclick="runCommand('projects')" class="px-3 py-1 rounded bg-slate-800 hover:bg-slate-700 text-neonCyan text-xs">cmd: projects</button>
-                <button onclick="runCommand('vibe')" class="px-3 py-1 rounded bg-slate-800 hover:bg-slate-700 text-neonPink text-xs">cmd: vibe-quote</button>
-                <button onclick="runCommand('clear')" class="px-3 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-400 text-xs">cmd: clear</button>
-            </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-            <div class="p-4 bg-slate-950 flex items-center gap-2 border-t border-slate-800">
-                <span class="text-neonCyan font-bold">$</span>
-                <input type="text" id="terminalInput" placeholder="Type command here..." class="w-full bg-transparent text-slate-200 focus:outline-none font-mono text-xs md:text-sm" onkeydown="handleTerminalInput(event)">
-            </div>
-        </div>
-    </section>
-
-    <section id="contact" class="py-20 px-6 relative z-10 max-w-4xl mx-auto">
-        <div class="text-center space-y-3 mb-16">
-            <h2 class="text-3xl md:text-4xl font-bold tracking-tight">Let's <span class="gradient-text">Connect</span></h2>
-            <p class="text-slate-400 text-sm md:text-base font-mono">Have a project idea or want to collaborate? Drop a message!</p>
-        </div>
-
-        <div class="glass-card p-8 md:p-12 rounded-3xl space-y-8">
-            <form id="contactForm" action="https://formspree.io/f/xwlpdjeq" method="POST" onsubmit="handleFormSubmit(event)" class="space-y-6">
-                <div class="grid md:grid-cols-2 gap-6">
-                    <div class="space-y-2">
-                        <label class="text-xs font-mono text-slate-300">YOUR NAME</label>
-                        <input type="text" name="name" required placeholder="Mahabub Shaddha" class="w-full px-4 py-3 rounded-xl bg-slate-900/80 border border-slate-700 text-slate-100 focus:border-neonCyan focus:outline-none transition-all">
-                    </div>
-                    <div class="space-y-2">
-                        <label class="text-xs font-mono text-slate-300">EMAIL ADDRESS</label>
-                        <input type="email" name="email" required placeholder="name@example.com" class="w-full px-4 py-3 rounded-xl bg-slate-900/80 border border-slate-700 text-slate-100 focus:border-neonCyan focus:outline-none transition-all">
-                    </div>
-                </div>
-
-                <div class="space-y-2">
-                    <label class="text-xs font-mono text-slate-300">PROJECT / MESSAGE</label>
-                    <textarea name="message" rows="4" required placeholder="Tell me about your app idea or collaboration..." class="w-full px-4 py-3 rounded-xl bg-slate-900/80 border border-slate-700 text-slate-100 focus:border-neonCyan focus:outline-none transition-all"></textarea>
-                </div>
-
-                <button type="submit" id="submitBtn" class="w-full py-4 rounded-xl font-semibold text-sm bg-gradient-to-r from-cyan-500 via-purple-600 to-pink-500 hover:opacity-90 text-white shadow-lg transition-all flex items-center justify-center gap-2">
-                    <i class="fas fa-paper-plane"></i> Send Message
-                </button>
-            </form>
-
-            <div id="formAlert" class="hidden p-4 rounded-xl bg-cyan-500/10 border border-cyan-500/30 text-neonCyan text-center text-sm font-mono">
-                🚀 Message logged successfully! I will reply to you soon.
-            </div>
-            <div id="formError" class="hidden p-4 rounded-xl bg-red-500/10 border border-red-500/30 text-red-400 text-center text-sm font-mono">
-                ⚠️ Something went wrong! Please check Formspree ID or try again.
-            </div>
-        </div>
-    </section>
-
-    <footer class="py-10 border-t border-slate-800/80 relative z-10 text-center text-slate-500 text-xs font-mono space-y-3">
-        <p>© 2026 Mahabub-A-Khoda Shaddha. Built with Vibe Coding Speed & Precision.</p>
-        <p class="text-slate-600">CSE Student @ BUBT • App Developer • Creative Enthusiast</p>
-    </footer>
-
-    <script>
-        const canvas = document.getElementById('bgCanvas');
-        const ctx = canvas.getContext('2d');
-        let particles = [];
-
-        function resizeCanvas() {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-        }
-        window.addEventListener('resize', resizeCanvas);
-        resizeCanvas();
-
-        class Particle {
-            constructor() {
-                this.x = Math.random() * canvas.width;
-                this.y = Math.random() * canvas.height;
-                this.radius = Math.random() * 1.8 + 0.5;
-                this.vx = (Math.random() - 0.5) * 0.4;
-                this.vy = (Math.random() - 0.5) * 0.4;
-                this.color = Math.random() > 0.5 ? '#00f3ff' : '#8a2be2';
-            }
-
-            update() {
-                this.x += this.vx;
-                this.y += this.vy;
-
-                if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
-                if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
-            }
-
-            draw() {
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-                ctx.fillStyle = this.color;
-                ctx.shadowBlur = 10;
-                ctx.shadowColor = this.color;
-                ctx.fill();
-            }
-        }
-
-        for (let i = 0; i < 60; i++) {
-            particles.push(new Particle());
-        }
-
-        function animateCanvas() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            particles.forEach(p => {
-                p.update();
-                p.draw();
-            });
-            requestAnimationFrame(animateCanvas);
-        }
-        animateCanvas();
-
-        const phrases = [
-            "App Developer 📱",
-            "Vibe Coder ⚡",
-            "Flutter & Java Developer 🚀",
-            "Motion Graphics Enthusiast 🎨",
-            "CSE Student @ BUBT 🎓"
-        ];
-        let phraseIndex = 0;
-        let charIndex = 0;
-        let isDeleting = false;
-        const typingElement = document.getElementById('typingElement');
-
-        function typeLoop() {
-            const currentPhrase = phrases[phraseIndex];
-            
-            if (isDeleting) {
-                typingElement.textContent = currentPhrase.substring(0, charIndex - 1);
-                charIndex--;
-            } else {
-                typingElement.textContent = currentPhrase.substring(0, charIndex + 1);
-                charIndex++;
-            }
-
-            let typeSpeed = isDeleting ? 40 : 80;
-
-            if (!isDeleting && charIndex === currentPhrase.length) {
-                typeSpeed = 1800;
-                isDeleting = true;
-            } else if (isDeleting && charIndex === 0) {
-                isDeleting = false;
-                phraseIndex = (phraseIndex + 1) % phrases.length;
-                typeSpeed = 400;
-            }
-
-            setTimeout(typeLoop, typeSpeed);
-        }
-        typeLoop();
-
-        const menuToggle = document.getElementById('menuToggle');
-        const mobileMenu = document.getElementById('mobileMenu');
-        const mobileLinks = document.querySelectorAll('.mobile-link');
-
-        menuToggle.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-        });
-
-        mobileLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                mobileMenu.classList.add('hidden');
-            });
-        });
-
-        // ------------------ INTERACTIVE TERMINAL ------------------
-        const terminalOutput = document.getElementById('terminalOutput');
-        const terminalInput = document.getElementById('terminalInput');
-
-        function runCommand(cmd) {
-            const command = cmd.trim().toLowerCase();
-            let response = '';
-
-            const pUser = document.createElement('p');
-            pUser.className = 'text-neonCyan';
-            pUser.textContent = `$ ${command}`;
-            terminalOutput.appendChild(pUser);
-
-            if (command === 'help') {
-                response = 'Available commands: bio, skills, apps, projects, vibe, clear, date';
-            } else if (command === 'bio') {
-                response = 'Mahabub-A-Khoda Shaddha | Mobile Application Developer & Vibe Coder | CSE Student @ BUBT | Champion Ad Maker @ Tech Fusion';
-            } else if (command === 'skills') {
-                response = 'Flutter, Dart, Java (Android SDK), C++, Python, Material 3, Figma, After Effects, Photoshop, Git, Postman';
-            } else if (command === 'apps') {
-                response = '🚀 Published: CRConnect (Campus Voting Platform - v1.2 APK Released) | 🛠️ In Development: Caloriq (Smart Macro & Hydration Tracker - In Active Progress)';
-            } else if (command === 'projects') {
-                response = '1. Caloriq | 2. CRConnect-App | 3. OMNI_CALC | 4. EduTrack | (Live synced with GitHub)';
-            } else if (command === 'vibe') {
-                response = '"Vibe coding is turning logic and creativity into instant digital reality with AI and focus." ⚡';
-            } else if (command === 'clear') {
-                terminalOutput.innerHTML = '';
-                return;
-            } else if (command === 'date') {
-                response = new Date().toLocaleString();
-            } else if (command === '') {
-                response = '';
-            } else {
-                response = `Command not recognized: '${command}'. Type 'help' for options.`;
-            }
-
-            if (response) {
-                const pResp = document.createElement('p');
-                pResp.className = 'text-slate-300';
-                pResp.textContent = response;
-                terminalOutput.appendChild(pResp);
-            }
-
-            terminalOutput.scrollTop = terminalOutput.scrollHeight;
-            terminalInput.value = '';
-        }
-
-        function handleTerminalInput(e) {
-            if (e.key === 'Enter') {
-                runCommand(terminalInput.value);
-            }
-        }
-
-        async function handleFormSubmit(e) {
-            e.preventDefault();
-            const form = e.target;
-            const alertBox = document.getElementById('formAlert');
-            const errorBox = document.getElementById('formError');
-            const submitBtn = document.getElementById('submitBtn');
-
-            alertBox.classList.add('hidden');
-            errorBox.classList.add('hidden');
-            submitBtn.disabled = true;
-            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
-
-            const data = new FormData(form);
-
-            try {
-                const response = await fetch('https://formspree.io/f/xwlpdjeq', {
-                    method: 'POST',
-                    body: data,
-                    headers: {
-                        'Accept': 'application/json'
-                    }
-                });
-
-                if (response.ok) {
-                    alertBox.classList.remove('hidden');
-                    form.reset();
-                    setTimeout(() => alertBox.classList.add('hidden'), 5000);
-                } else {
-                    errorBox.classList.remove('hidden');
-                }
-            } catch (err) {
-                errorBox.classList.remove('hidden');
-            } finally {
-                submitBtn.disabled = false;
-                submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Send Message';
-            }
-        }
-    </script>
+  <script src="app.js"></script>
 </body>
 </html>

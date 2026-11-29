@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+  <defs>
+    <linearGradient id="omni-g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#A78BFA"/>
+      <stop offset="0.55" stop-color="#7C3AED"/>
+      <stop offset="1" stop-color="#3B0764"/>
+    </linearGradient>
+    <linearGradient id="omni-hi" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="96" height="96" rx="26" fill="url(#omni-g)"/>
+  <rect x="1.5" y="1.5" width="93" height="93" rx="24.5" fill="none" stroke="url(#omni-hi)" stroke-width="2"/>
+  <!-- Sleek calculator display pill -->
+  <rect x="20" y="20" width="56" height="16" rx="6" fill="#0F0720" fill-opacity=".45" stroke="#fff" stroke-opacity=".25" stroke-width="1.2"/>
+  <circle cx="28" cy="28" r="2.2" fill="#2DD4AA"/>
+  <rect x="44" y="26.5" width="24" height="3" rx="1.5" fill="#fff" fill-opacity=".85"/>
+  <!-- Sigma & operator grid -->
+  <path d="M24 46h20l-9 12 9 12H24l10-12z" fill="#fff"/>
+  <circle cx="62" cy="50" r="5.5" fill="#fff" fill-opacity=".9"/>
+  <rect x="55" y="61" width="14" height="4" rx="2" fill="#2DD4AA"/>
+  <rect x="55" y="68" width="14" height="4" rx="2" fill="#fff" fill-opacity=".75"/>
+</svg>
