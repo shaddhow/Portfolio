@@ -228,6 +228,19 @@ $("lbPrev").onclick = () => openLb(lbIdx - 1);
 $("lbNext").onclick = () => openLb(lbIdx + 1);
 lb.onclick = e => { if (e.target === lb) lb.hidden = true; };
 
+// Ceremony Photo Lightbox
+const photoLb = $("photoLb"), photoImg = $("photoImg"), photoCap = $("photoCap");
+document.querySelectorAll(".award-photo").forEach(btn => {
+  btn.onclick = () => {
+    photoImg.src = btn.dataset.photo;
+    photoImg.alt = btn.dataset.cap || "";
+    photoCap.textContent = btn.dataset.cap || "";
+    photoLb.hidden = false;
+  };
+});
+$("photoClose").onclick = () => { photoLb.hidden = true; };
+photoLb.onclick = e => { if (e.target === photoLb) photoLb.hidden = true; };
+
 // Subtle 3D tilt on desktop cards
 if (!rm && matchMedia("(hover:hover)").matches) {
   document.querySelectorAll("article.wip, .bento .card").forEach(card => {
@@ -270,7 +283,7 @@ cmdIn.oninput = () => { sel = 0; renderCmd(); };
 cmd.onclick = e => { if (e.target === cmd) cmd.hidden = true; };
 addEventListener("keydown", e => {
   if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); cmd.hidden ? openCmd() : (cmd.hidden = true); }
-  else if (e.key === "Escape") { lb.hidden = true; cmd.hidden = true; }
+  else if (e.key === "Escape") { lb.hidden = true; photoLb.hidden = true; cmd.hidden = true; }
   else if (!lb.hidden && e.key === "ArrowLeft") openLb(lbIdx - 1);
   else if (!lb.hidden && e.key === "ArrowRight") openLb(lbIdx + 1);
   else if (!cmd.hidden && e.key === "ArrowDown") { e.preventDefault(); sel = (sel + 1) % Math.max(1, filtered.length); renderCmd(); }

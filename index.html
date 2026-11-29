@@ -57,7 +57,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
   <div id="prog"></div>
@@ -188,19 +188,39 @@
       <div class="wrap">
         <h2 class="rv">Awards &amp; Certifications</h2>
         <div class="bento rv">
-          <article class="card award s3">
+          <article class="card award s2">
             <div class="award-top">
               <span class="award-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>1st Place · Tech Fusion Fest 2025</span>
               <a class="cert-link" href="assets/tech-fusion-cert.webp" target="_blank" rel="noopener">View Certificate ↗</a>
             </div>
             <h3>“Art of Perfection” Ad Making Challenge</h3>
-            <p>Champion at Tech Fusion Fest 2025, organized by BASIS Students’ Forum of BUBT Chapter Club—recognized for video storytelling, kinetic typography, and design precision.</p>
+            <p>Champion at Tech Fusion Fest 2025 (BASIS Students’ Forum of BUBT Chapter Club)—recognized for video storytelling, kinetic typography, and design precision.</p>
+            <button type="button" class="award-photo" data-photo="assets/tech-fusion-ceremony.webp" data-cap="Tech Fusion Fest 2025 — Prize Giving Ceremony (BUBT)">
+              <img src="assets/tech-fusion-ceremony.webp" alt="Mahabub Shaddha receiving the Tech Fusion Fest 2025 Champion award on stage" loading="lazy">
+              <span class="award-photo-cap">Ceremony Photo ↗</span>
+            </button>
             <div class="award-tags">
-              <span>After Effects</span><span>Motion Design</span><span>Visual Storytelling</span><span>UI Animation</span>
+              <span>After Effects</span><span>Motion Design</span><span>Visual Storytelling</span>
             </div>
           </article>
 
-          <article class="card cert-card s3">
+          <article class="card award s2">
+            <div class="award-top">
+              <span class="award-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>1st Place · May 2025</span>
+              <span class="cert-sub-tag">Dept. of CSE, BUBT</span>
+            </div>
+            <h3>Bright Mind’s Quiz Test 2025</h3>
+            <p>Secured 1st Place at Bright Mind’s Recognition Day, organized by the Department of Computer Science &amp; Engineering, BUBT.</p>
+            <button type="button" class="award-photo" data-photo="assets/bright-minds-ceremony.webp" data-cap="Bright Mind’s Recognition Day 2025 — 1st Place, Dept. of CSE, BUBT">
+              <img src="assets/bright-minds-ceremony.webp" alt="Mahabub Shaddha receiving 1st Place award at Bright Mind’s Quiz Test 2025" loading="lazy">
+              <span class="award-photo-cap">Ceremony Photo ↗</span>
+            </button>
+            <div class="award-tags">
+              <span>Computer Science</span><span>Problem Solving</span><span>Quiz Champion</span>
+            </div>
+          </article>
+
+          <article class="card cert-card s2">
             <div class="award-top">
               <span class="cert-pill">ScholarHat · Oct 2025</span>
               <a class="cert-link blue" href="https://www.scholarhat.com/certificate/verify" target="_blank" rel="noopener">Verify Credential ↗</a>
@@ -354,6 +374,15 @@
     </div>
   </div>
 
+  <!-- Ceremony Photo Lightbox -->
+  <div class="modal" id="photoLb" hidden role="dialog" aria-modal="true" aria-label="Award ceremony photo">
+    <div class="lb-box photo-box">
+      <button class="lb-close" id="photoClose" type="button" aria-label="Close photo">✕</button>
+      <img class="photo-img" id="photoImg" alt="">
+      <p class="lb-cap" id="photoCap"></p>
+    </div>
+  </div>
+
   <!-- Spotlight Command Palette -->
   <div class="modal" id="cmd" hidden role="dialog" aria-modal="true" aria-label="Command palette">
     <div class="cmd-box">
@@ -364,6 +393,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="app.js?v=3"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>
