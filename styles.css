@@ -13,6 +13,32 @@
   --r: 26px;
 }
 
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #F3F6FC;
+  --card: rgba(255, 255, 255, .78);
+  --line: rgba(15, 23, 42, .11);
+  --ink: #0B1220;
+  --mute: #4B5A73;
+}
+:root[data-theme="light"] .aurora i { opacity: .18; }
+:root[data-theme="light"] .pill { background: rgba(255, 255, 255, .82); }
+:root[data-theme="light"] .btn { color: #EEF3FF; }
+:root[data-theme="light"] .btn.ghost { color: var(--ink); }
+:root[data-theme="light"] .track .ticon.inv { filter: none; }
+:root[data-theme="light"] .apptab[aria-pressed=true] { background: rgba(11, 18, 32, .08); border-color: rgba(11, 18, 32, .3); }
+:root[data-theme="light"] .repos a { background: rgba(11, 18, 32, .04); }
+:root[data-theme="light"] .repos a:hover { background: rgba(11, 18, 32, .08); }
+:root[data-theme="light"] .award { background: linear-gradient(135deg, rgba(255, 194, 71, .22), rgba(139, 92, 246, .08)); }
+:root[data-theme="light"] .award-pill { color: #8A5400; border-color: rgba(180, 110, 0, .35); }
+:root[data-theme="light"] .cert-link { color: #9A5E00; }
+:root[data-theme="light"] .cert-link.blue { color: #1D6FE8; }
+:root[data-theme="light"] .cmd-box { background: rgba(255, 255, 255, .96); }
+:root[data-theme="light"] .term-in { background: rgba(11, 18, 32, .04); }
+:root[data-theme="light"] .term-actions { background: rgba(11, 18, 32, .02); }
+:root[data-theme="light"] .term-actions button { background: rgba(11, 18, 32, .05); }
+:root[data-theme="light"] .toast { color: #EEF3FF; }
+
 * { box-sizing: border-box; margin: 0; }
 html { overflow-x: hidden; scroll-behavior: smooth; scroll-padding-top: 90px; }
 body {

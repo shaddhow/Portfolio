@@ -1,6 +1,17 @@
 const $ = id => document.getElementById(id);
 const rm = matchMedia("(prefers-reduced-motion:reduce)").matches;
 
+// Theme switcher (Dark default, Light optional, persisted)
+const themeBtn = $("themeBtn");
+function applyTheme(t) {
+  document.documentElement.dataset.theme = t;
+  localStorage.setItem("theme", t);
+  themeBtn.textContent = t === "light" ? "☾" : "☀";
+  themeBtn.setAttribute("aria-label", t === "light" ? "Switch to dark mode" : "Switch to light mode");
+}
+applyTheme(localStorage.getItem("theme") || "dark");
+themeBtn.onclick = () => applyTheme(document.documentElement.dataset.theme === "light" ? "dark" : "light");
+
 const ACCENTS = { caloriq: "#C7F36B", cr: "#2E8BFF" };
 const SLIDES = [
   ["cr", "assets/edu-routine.webp", "CRConnect: weekly class routine"],
@@ -238,6 +249,7 @@ const ACTIONS = [
   { label: "Preview Caloriq screens", hint: "Flutter App", run: () => { paint(SLIDES.findIndex(s => s[0] === "caloriq")); location.hash = "#projects"; } },
   { label: "Copy email address", hint: "mahbubshaddhow@gmail.com", run: () => navigator.clipboard?.writeText("mahbubshaddhow@gmail.com").then(() => showToast("Email copied to clipboard!")) },
   { label: "Jump to About & GitHub", hint: "Section", run: () => { location.hash = "#about"; } },
+  { label: "Toggle Light / Dark mode", hint: "Theme", run: () => themeBtn.click() },
   { label: "Open GitHub profile", hint: "github.com/shaddhow", run: () => window.open("https://github.com/shaddhow", "_blank") }
 ];
 let sel = 0, filtered = ACTIONS;
