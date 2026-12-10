@@ -55,8 +55,11 @@ function paint(i) {
   layer[front].style.opacity = 0;
   front = 1 - front;
 
-  q("#hl img").src = src(cur - 1);
-  q("#hr img").src = src(cur + 1);
+  const appSlides = SLIDES.filter(s => s[0] === a[0]);
+  const appIdx = appSlides.findIndex(s => s[1] === a[1]);
+  const appLen = appSlides.length;
+  q("#hl img").src = appSlides[(appIdx - 1 + appLen) % appLen][1];
+  q("#hr img").src = appSlides[(appIdx + 1) % appLen][1];
   ["#hc", "#hl", "#hr"].forEach(id => q(id).style.setProperty("--pc", ACCENTS[a[0]]));
   $("cap").textContent = a[2];
   document.querySelectorAll(".apptab").forEach(b => b.setAttribute("aria-pressed", b.dataset.app === a[0]));
