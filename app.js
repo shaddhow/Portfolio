@@ -12,7 +12,7 @@ function applyTheme(t) {
 applyTheme(localStorage.getItem("theme") || "dark");
 themeBtn.onclick = () => applyTheme(document.documentElement.dataset.theme === "light" ? "dark" : "light");
 
-const ACCENTS = { caloriq: "#C7F36B", cr: "#2E8BFF" };
+const ACCENTS = { caloriq: "#C7F36B", cr: "#2E8BFF", spendsnap: "#A3E635" };
 const SLIDES = [
   ["cr", "assets/edu-routine.webp", "CRConnect: weekly class routine"],
   ["cr", "assets/edu-reschedule.webp", "CRConnect: move or reschedule a class"],
@@ -20,7 +20,11 @@ const SLIDES = [
   ["cr", "assets/edu-profile.webp", "CRConnect: student profile"],
   ["caloriq", "assets/caloriq-splash.webp", "Caloriq: splash screen"],
   ["caloriq", "assets/caloriq-signin.webp", "Caloriq: sign in or continue as guest"],
-  ["caloriq", "assets/caloriq-home.webp", "Caloriq: daily budget, water, weight and meals"]
+  ["caloriq", "assets/caloriq-home.webp", "Caloriq: daily budget, water, weight and meals"],
+  ["spendsnap", "assets/spendsnap-splash.webp", "SpendSnap: snap it, track it"],
+  ["spendsnap", "assets/spendsnap-dashboard.webp", "SpendSnap: monthly balance, weekly spend and AI actions"],
+  ["spendsnap", "assets/spendsnap-analytics.webp", "SpendSnap: category analytics and monthly budget"],
+  ["spendsnap", "assets/spendsnap-history.webp", "SpendSnap: transaction history and wallet sync"]
 ];
 
 let cur = 0;
