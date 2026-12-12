@@ -27,7 +27,7 @@
     }
 
     if (!flyer || !hero || !footer) return;
-    var narrow = window.innerWidth < 900;
+    var narrow = window.innerWidth < 1400;
     if (reduced || narrow) { flyer.style.opacity = '0'; return; }
     var start = hero.offsetTop + hero.offsetHeight * 0.5;
     var end = footer.offsetTop - window.innerHeight * 0.35;
