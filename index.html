@@ -78,7 +78,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body>
   <div id="prog"></div>
@@ -90,10 +90,16 @@
       <a class="logo" href="#top"><img class="nav-av" src="assets/avatar-96.jpg" alt="Mahabub Shaddhow">Shaddhow</a>
       <nav>
         <a href="#about">About</a>
+        <a href="#journey">Journey</a>
         <a class="k" href="#projects">Projects</a>
         <a href="#terminal">Terminal</a>
         <a href="#github">GitHub</a>
       </nav>
+      <div class="accents" role="group" aria-label="Accent color">
+        <button class="accent-dot" data-accent="blue" type="button" aria-label="Blue accent" aria-pressed="true"></button>
+        <button class="accent-dot" data-accent="violet" type="button" aria-label="Violet accent" aria-pressed="false"></button>
+        <button class="accent-dot" data-accent="mint" type="button" aria-label="Mint accent" aria-pressed="false"></button>
+      </div>
       <button class="cmd-btn" id="cmdOpen" type="button" aria-label="Open command menu"><span class="cmd-ico" aria-hidden="true">☰</span><span class="cmd-lbl">⌘K</span></button>
       <button class="cmd-btn theme-btn" id="themeBtn" type="button" aria-label="Switch to light mode" title="Toggle theme">☀</button>
       <a class="btn sm k" href="#contact">Hire me</a>
@@ -110,6 +116,7 @@
           <a class="btn" href="#projects">See my apps</a>
           <a class="btn ghost" href="#contact">Start a project</a>
         </div>
+        <a class="scroll-cue" href="#about"><span>Explore</span><i aria-hidden="true">↓</i></a>
       </div>
 
       <div class="stage">
@@ -136,7 +143,11 @@
 
     <section id="about">
       <div class="wrap">
-        <h2 class="rv">Engineer who also does motion design.</h2>
+        <div class="sec-head rv">
+          <span class="eyebrow">01 · About</span>
+          <h2>Engineer who also does motion design.</h2>
+          <p class="sec-sub">App developer, CSE student, and motion designer based in Dhaka.</p>
+        </div>
         <div class="bento rv">
           <div class="card s4 about-card">
             <div class="profile-head">
@@ -210,9 +221,60 @@
       </div>
     </section>
 
+    <section id="journey">
+      <div class="wrap">
+        <div class="sec-head rv">
+          <span class="eyebrow">03 · Journey</span>
+          <h2>The journey so far.</h2>
+          <p class="sec-sub">From Jamalpur to BUBT, from class projects to shipped apps.</p>
+        </div>
+        <div class="timeline rv">
+          <article class="tl-item">
+            <span class="tl-year">2019</span>
+            <div class="tl-card card">
+              <h3>Jamalpur Zilla School</h3>
+              <p>SSC batch of 2019. First experiments with code, design, and motion graphics started here.</p>
+            </div>
+          </article>
+          <article class="tl-item">
+            <span class="tl-year">Now</span>
+            <div class="tl-card card">
+              <h3>B.Sc. in CSE · BUBT</h3>
+              <p>Studying Computer Science &amp; Engineering in Dhaka, with a focus on data structures, algorithms, and mobile systems.</p>
+            </div>
+          </article>
+          <article class="tl-item">
+            <span class="tl-year">2025</span>
+            <div class="tl-card card">
+              <h3>Awards &amp; recognition</h3>
+              <p>1st Place at Bright Mind’s Quiz Test, 1st Place at the “Art of Perfection” Ad Making Challenge (Tech Fusion Fest), and a C++ course certificate from ScholarHat.</p>
+            </div>
+          </article>
+          <article class="tl-item">
+            <span class="tl-year">2025–26</span>
+            <div class="tl-card card">
+              <h3>Building &amp; shipping</h3>
+              <p>CRConnect released at v1.3.1; Caloriq and SpendSnap in active development; freelance app work alongside studies.</p>
+            </div>
+          </article>
+          <article class="tl-item">
+            <span class="tl-year">2026</span>
+            <div class="tl-card card">
+              <h3>New directions</h3>
+              <p>CPU Scheduling Simulator for the CSE 210 Operating Systems Lab, plus a rebuilt Portfolio with case studies.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section id="certifications">
       <div class="wrap">
-        <h2 class="rv">Awards &amp; Certifications</h2>
+        <div class="sec-head rv">
+          <span class="eyebrow">02 · Recognition</span>
+          <h2>Awards &amp; Certifications</h2>
+          <p class="sec-sub">Competitions, recognitions, and credentials collected along the way.</p>
+        </div>
         <div class="bento rv">
           <article class="card award s2">
             <div class="award-top">
@@ -263,9 +325,19 @@
 
     <section id="projects">
       <div class="wrap">
-        <h2 class="rv">Apps &amp; tools I’ve built</h2>
+        <div class="sec-head rv">
+          <span class="eyebrow">04 · Work</span>
+          <h2>Apps &amp; tools I’ve built</h2>
+          <p class="sec-sub">Mobile apps, web tools, and experiments. Filter to explore.</p>
+        </div>
+        <div class="filters rv" role="group" aria-label="Filter projects">
+          <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="chip" type="button" data-filter="mobile" aria-pressed="false">Mobile</button>
+          <button class="chip" type="button" data-filter="web" aria-pressed="false">Web</button>
+          <button class="chip" type="button" data-filter="wip" aria-pressed="false">WIP</button>
+        </div>
         <div class="apps rv">
-          <article class="card app featured" style="--a:#2E8BFF">
+          <article class="card app featured" data-cat="mobile" style="--a:#2E8BFF">
             <div>
               <img class="lg" src="assets/crconnect-logo.webp" alt="CRConnect logo">
               <h3>CRConnect</h3>
@@ -275,6 +347,7 @@
               <div class="links">
                 <a class="btn sm" href="https://github.com/shaddhow/CRConnect-App/releases/latest" target="_blank" rel="noopener">Download APK (v1.3.1)</a>
                 <a class="btn sm ghost" href="https://github.com/shaddhow/CRConnect-App" target="_blank" rel="noopener">Source code</a>
+                <button class="case-link" type="button" data-case="cr">Read case study ↗</button>
               </div>
             </div>
             <div class="strip">
@@ -285,14 +358,14 @@
             </div>
           </article>
 
-          <article class="card app" style="--a:#C7F36B">
+          <article class="card app" data-cat="mobile" style="--a:#C7F36B">
             <div>
               <img class="lg" src="assets/caloriq-logo.webp" alt="Caloriq logo">
               <h3>Caloriq</h3>
               <div class="tag wip">In development</div>
               <p>Intelligent calorie, macro, and water tracker. See your daily budget at a glance, log meals, hydration, and weight, and keep a streak going. Features a custom-drawn curved floating dock and dynamic TDEE calculation using the Mifflin-St Jeor formula.</p>
               <div class="chips"><span>Flutter 3</span><span>Dart</span><span>Material 3</span><span>Provider</span></div>
-              <div class="links"><a href="https://github.com/shaddhow/Caloriq" target="_blank" rel="noopener">Follow on GitHub</a></div>
+              <div class="links"><a href="https://github.com/shaddhow/Caloriq" target="_blank" rel="noopener">Follow on GitHub</a><button class="case-link" type="button" data-case="caloriq">Read case study ↗</button></div>
             </div>
             <div class="strip">
               <div class="dev"><div class="gl"><img src="assets/caloriq-splash.webp" alt="Caloriq splash screen" loading="lazy" width="480" height="1070"></div></div>
@@ -301,14 +374,14 @@
             </div>
           </article>
 
-          <article class="card app" style="--a:#A3E635">
+          <article class="card app" data-cat="mobile" style="--a:#A3E635">
             <div>
               <img class="lg" src="assets/spendsnap-logo.webp" alt="SpendSnap logo">
               <h3>SpendSnap</h3>
               <div class="tag live-tag"><i class="dot"></i>v1.0 · Active Build</div>
               <p>Personal expense and income tracker built with Kotlin, SQLite, Firebase, and Gemini AI. Features an Obsidian &amp; Fresh Lime UI, BDT (৳) currency support, AI receipt/item scanning, voice logging, and bKash/Nagad/BD Bank SMS parsing.</p>
               <div class="chips"><span>Kotlin</span><span>SQLite</span><span>Firebase</span><span>Gemini AI</span><span>ML Kit</span></div>
-              <div class="links"><a class="btn sm ghost" href="https://github.com/shaddhow/ExpenseTracker" target="_blank" rel="noopener">Source code</a></div>
+              <div class="links"><a class="btn sm ghost" href="https://github.com/shaddhow/ExpenseTracker" target="_blank" rel="noopener">Source code</a><button class="case-link" type="button" data-case="spendsnap">Read case study ↗</button></div>
             </div>
             <div class="strip">
               <div class="dev"><div class="gl"><img src="assets/spendsnap-splash.webp" alt="SpendSnap splash screen" loading="lazy" width="480" height="1070"></div></div>
@@ -318,7 +391,7 @@
             </div>
           </article>
 
-          <article class="card app webapp" style="--a:#2E8BFF">
+          <article class="card app webapp" data-cat="web" style="--a:#2E8BFF">
             <div>
               <img class="lg" src="assets/cpusim-logo.svg" alt="CPU Scheduling Simulator logo">
               <div class="tag live-tag"><i class="dot"></i>Live · OS Lab Project</div>
@@ -328,6 +401,7 @@
               <div class="links">
                 <a class="btn sm" href="https://shaddhow.github.io/CPU-Scheduling-Simulator/" target="_blank" rel="noopener">Live demo</a>
                 <a class="btn sm ghost" href="https://github.com/shaddhow/CPU-Scheduling-Simulator" target="_blank" rel="noopener">Source code</a>
+                <button class="case-link" type="button" data-case="cpusim">Read case study ↗</button>
               </div>
             </div>
             <div class="browser">
@@ -337,6 +411,15 @@
                 <span class="browser-live"><i class="dot"></i>LIVE</span>
               </div>
               <div class="browser-body">
+                <div class="mgantt" aria-hidden="true">
+                  <i style="--c:#3b6df0;--w:18%"></i>
+                  <i style="--c:#e5703a;--w:12%"></i>
+                  <i style="--c:#1fa37a;--w:24%"></i>
+                  <i style="--c:#3b6df0;--w:14%"></i>
+                  <i style="--c:#c2489c;--w:18%"></i>
+                  <i style="--c:#d9a21b;--w:10%"></i>
+                  <span></span>
+                </div>
                 <a class="browser-shot" href="https://shaddhow.github.io/CPU-Scheduling-Simulator/" target="_blank" rel="noopener" aria-label="Open the CPU Scheduling Simulator live demo">
                   <img src="assets/cpusim-overview.webp" width="1200" height="779" alt="CPU Scheduling Simulator dashboard with Gantt chart and metrics" loading="lazy">
                   <span class="shot-cta">Open live demo ↗</span>
@@ -354,7 +437,7 @@
           </article>
 
           <div class="wipgrid">
-            <article class="card wip" style="--a:#8B5CF6">
+            <article class="card wip" data-cat="wip" style="--a:#8B5CF6">
               <img class="lg" src="assets/omnicalc-logo.svg" alt="OMNI_CALC logo">
               <h3>OMNI_CALC</h3>
               <div class="tag wip">In progress</div>
@@ -365,7 +448,7 @@
               <div class="links"><a href="https://github.com/shaddhow/OMNI_CALC" target="_blank" rel="noopener">View repository</a></div>
             </article>
 
-            <article class="card wip" style="--a:#FF5C7A">
+            <article class="card wip" data-cat="wip" style="--a:#FF5C7A">
               <img class="lg" src="assets/edutrack-logo.webp" alt="EduTrack logo">
               <h3>EduTrack</h3>
               <div class="tag wip">In progress</div>
@@ -382,7 +465,11 @@
 
     <section id="terminal">
       <div class="wrap">
-        <h2 class="rv">Vibe Terminal</h2>
+        <div class="sec-head rv">
+          <span class="eyebrow">05 · Playground</span>
+          <h2>Vibe Terminal</h2>
+          <p class="sec-sub">A tiny shell for the curious. Try <code>bio</code>, <code>skills</code> or <code>vibe</code>.</p>
+        </div>
         <div class="card term rv">
           <div class="term-bar">
             <div class="term-dots"><i></i><i></i><i></i></div>
@@ -410,8 +497,11 @@
 
     <section id="contact" class="contact">
       <div class="wrap">
-        <h2 class="rv">Have an app idea?</h2>
-        <p class="rv">Tell me what you want to build and I’ll reply by email.</p>
+        <div class="sec-head center rv">
+          <span class="eyebrow">06 · Contact</span>
+          <h2>Have an app idea?</h2>
+          <p class="sec-sub">Tell me what you want to build and I’ll reply by email.</p>
+        </div>
         <div class="cta rv" style="justify-content:center">
           <a class="btn" href="mailto:mahabubshaddhow@gmail.com?subject=Project%20inquiry">Email me</a>
           <button class="btn ghost copy-inline" id="copyMailBtn2" type="button">Copy email</button>
@@ -450,6 +540,24 @@
     </div>
   </div>
 
+  <!-- Case Study Modal -->
+  <div class="modal case-modal" id="case" hidden role="dialog" aria-modal="true" aria-labelledby="caseTitle">
+    <div class="case-box">
+      <button class="lb-close case-close" id="caseClose" type="button" aria-label="Close case study">✕</button>
+      <div class="case-head">
+        <img class="case-logo" id="caseLogo" src="assets/crconnect-logo.webp" alt="">
+        <div>
+          <span class="case-kicker" id="caseKicker"></span>
+          <h3 id="caseTitle"></h3>
+        </div>
+      </div>
+      <div class="case-grid">
+        <div class="case-copy" id="caseCopy"></div>
+        <div class="case-media"><img id="caseImg" src="assets/edu-routine.webp" alt=""></div>
+      </div>
+    </div>
+  </div>
+
   <!-- Spotlight Command Palette -->
   <div class="modal" id="cmd" hidden role="dialog" aria-modal="true" aria-label="Command palette">
     <div class="cmd-box">
@@ -460,6 +568,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="app.js?v=6"></script>
+  <script src="app.js?v=7"></script>
 </body>
 </html>

@@ -12,6 +12,25 @@ function applyTheme(t) {
 applyTheme(localStorage.getItem("theme") || "dark");
 themeBtn.onclick = () => applyTheme(document.documentElement.dataset.theme === "light" ? "dark" : "light");
 
+// Accent switcher (Blue / Violet / Mint)
+const THEME_ACCENTS = {
+  blue: { blue: "#2E8BFF", violet: "#8B5CF6", mint: "#2DD4AA" },
+  violet: { blue: "#A855F7", violet: "#6366F1", mint: "#2DD4AA" },
+  mint: { blue: "#2DD4AA", violet: "#2E8BFF", mint: "#8B5CF6" }
+};
+const accentDots = [...document.querySelectorAll(".accent-dot")];
+function applyAccent(name) {
+  const a = THEME_ACCENTS[name] || THEME_ACCENTS.blue;
+  const root = document.documentElement.style;
+  root.setProperty("--blue", a.blue);
+  root.setProperty("--violet", a.violet);
+  root.setProperty("--mint", a.mint);
+  localStorage.setItem("accent", name);
+  accentDots.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.accent === name)));
+}
+accentDots.forEach(b => b.onclick = () => applyAccent(b.dataset.accent));
+applyAccent(localStorage.getItem("accent") || "blue");
+
 const ACCENTS = { caloriq: "#C7F36B", cr: "#2E8BFF", spendsnap: "#A3E635" };
 const SLIDES = [
   ["cr", "assets/edu-routine.webp", "CRConnect: weekly class routine"],
@@ -265,6 +284,107 @@ if (!rm && matchMedia("(hover:hover)").matches) {
   });
 }
 
+// Project filters
+const filterBar = document.querySelector(".filters");
+if (filterBar) {
+  filterBar.onclick = e => {
+    const b = e.target.closest("[data-filter]");
+    if (!b) return;
+    const f = b.dataset.filter;
+    filterBar.querySelectorAll("[data-filter]").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    document.querySelectorAll("#projects .apps > .app").forEach(card => {
+      card.hidden = f !== "all" && card.dataset.cat !== f;
+    });
+    const wip = document.querySelector("#projects .wipgrid");
+    wip.querySelectorAll("article").forEach(card => {
+      card.hidden = f !== "all" && card.dataset.cat !== f;
+    });
+    wip.hidden = [...wip.children].every(c => c.hidden);
+  };
+}
+
+// Case studies
+const CASES = {
+  cr: {
+    title: "CRConnect",
+    kicker: "Android · Official release v1.3.1",
+    logo: "assets/crconnect-logo.webp",
+    img: "assets/edu-routine.webp",
+    alt: "CRConnect weekly class routine screen",
+    problem: "BUBT students juggled CR election notices, class routines, rescheduling requests, and CGPA/advisor information across scattered channels. Elections were slow to count and vulnerable to duplicate voting.",
+    built: "A native Android platform with a secure CR election flow (anti-dual-voting), weekly class routines, one-week rescheduling, academic and CGPA views, and a student profile. The dark glass UI was designed in Figma and implemented in Kotlin/Java with Firebase.",
+    result: "Shipped as an official release (v1.3.1) and used by BUBT students. Routine academic tasks now live in one fast mobile experience.",
+    stack: ["Kotlin", "Java", "Android SDK", "Firebase", "Figma"],
+    links: [["Source code", "https://github.com/shaddhow/CRConnect-App"], ["Download APK", "https://github.com/shaddhow/CRConnect-App/releases/latest"]]
+  },
+  caloriq: {
+    title: "Caloriq",
+    kicker: "Flutter · In development",
+    logo: "assets/caloriq-logo.webp",
+    img: "assets/caloriq-home.webp",
+    alt: "Caloriq daily dashboard screen",
+    problem: "Most calorie trackers overwhelm users with dense tables. The goal was a calm daily dashboard for calories, macros, water, weight, and streaks without losing precision.",
+    built: "A Flutter 3 app using Material 3 and Provider, with a custom curved floating dock, quick meal and water logging, weight history, and dynamic TDEE using the Mifflin–St Jeor formula.",
+    result: "Core UI and tracking flows are in development. Next is release polish and testing on more devices.",
+    stack: ["Flutter 3", "Dart", "Material 3", "Provider"],
+    links: [["GitHub", "https://github.com/shaddhow/Caloriq"]]
+  },
+  spendsnap: {
+    title: "SpendSnap",
+    kicker: "Kotlin · v1.0 active build",
+    logo: "assets/spendsnap-logo.webp",
+    img: "assets/spendsnap-dashboard.webp",
+    alt: "SpendSnap dashboard screen",
+    problem: "Manual expense entry is slow, so people stop logging after a few days. Receipts, voice notes, and bank SMS already contain most of the data.",
+    built: "A Kotlin expense tracker with SQLite and Firebase, an Obsidian & Fresh Lime UI, BDT currency support, AI receipt/item scanning, voice logging, and bKash/Nagad/bank SMS parsing. Gemini AI and ML Kit power the smart entry flow.",
+    result: "v1.0 active build. Logging friction is lower and the monthly view keeps income, spending, and category analytics in one place.",
+    stack: ["Kotlin", "SQLite", "Firebase", "Gemini AI", "ML Kit"],
+    links: [["Source code", "https://github.com/shaddhow/ExpenseTracker"]]
+  },
+  cpusim: {
+    title: "CPU Scheduling Simulator",
+    kicker: "Web · CSE 210 Operating Systems Lab",
+    logo: "assets/cpusim-logo.svg",
+    img: "assets/cpusim-overview.webp",
+    alt: "CPU Scheduling Simulator dashboard",
+    problem: "Scheduling algorithms are taught with equations, but their behaviour changes at every arrival and quantum boundary. Manual waiting-time calculations are slow, easy to get wrong, and comparing algorithms by hand is worse.",
+    built: "A vanilla HTML/CSS/JS simulator with an event-driven scheduling engine, 8 algorithms (FCFS, SJF, SRTF, Priority, Priority (P), Round Robin, HRRN, MLFQ), Gantt charts with idle gaps, per-process metrics, all-algorithm comparison, playback, CSV export, shareable state, and a Node.js test suite.",
+    result: "Live on GitHub Pages. The engine passed 28 assertions plus 240 randomized comparisons against a one-unit reference simulator.",
+    stack: ["HTML5", "CSS3", "JavaScript", "Node.js", "Operating Systems"],
+    links: [["Live demo", "https://shaddhow.github.io/CPU-Scheduling-Simulator/"], ["Source code", "https://github.com/shaddhow/CPU-Scheduling-Simulator"]]
+  }
+};
+const caseModal = $("case"), caseCopy = $("caseCopy"), caseTitle = $("caseTitle");
+const caseKicker = $("caseKicker"), caseLogo = $("caseLogo"), caseImg = $("caseImg");
+let caseTrigger = null;
+function openCase(key) {
+  const c = CASES[key];
+  if (!c) return;
+  caseTrigger = document.activeElement;
+  caseTitle.textContent = c.title;
+  caseKicker.textContent = c.kicker;
+  caseLogo.src = c.logo; caseLogo.alt = c.title + " logo";
+  caseImg.src = c.img; caseImg.alt = c.alt;
+  caseCopy.innerHTML =
+    `<p class="case-label">The problem</p><p>${c.problem}</p>` +
+    `<p class="case-label">What I built</p><p>${c.built}</p>` +
+    `<p class="case-label">Result</p><p>${c.result}</p>` +
+    `<div class="chips">${c.stack.map(s => `<span>${s}</span>`).join("")}</div>` +
+    `<div class="links">${c.links.map(([t, h]) => `<a class="btn sm ghost" href="${h}" target="_blank" rel="noopener">${t}</a>`).join("")}</div>`;
+  caseModal.hidden = false;
+  document.body.classList.add("modal-open");
+  $("caseClose").focus();
+}
+function closeCase() {
+  caseModal.hidden = true;
+  document.body.classList.remove("modal-open");
+  if (caseTrigger && caseTrigger.focus) caseTrigger.focus();
+}
+document.querySelectorAll("[data-case]").forEach(b => b.onclick = () => openCase(b.dataset.case));
+$("caseClose").onclick = closeCase;
+caseModal.onclick = e => { if (e.target === caseModal) closeCase(); };
+addEventListener("keydown", e => { if (e.key === "Escape" && !caseModal.hidden) closeCase(); });
+
 // Spotlight Command Palette (⌘K / Ctrl+K)
 const cmd = $("cmd"), cmdIn = $("cmdIn"), cmdList = $("cmdList");
 const ACTIONS = [
@@ -274,11 +394,13 @@ const ACTIONS = [
   { label: "Open CPU Scheduling Simulator", hint: "Web App", run: () => window.open("https://shaddhow.github.io/CPU-Scheduling-Simulator/", "_blank") },
   { label: "Copy email address", hint: "mahabubshaddhow@gmail.com", run: () => navigator.clipboard?.writeText("mahabubshaddhow@gmail.com").then(() => showToast("Email copied to clipboard!")) },
   { label: "Jump to About", hint: "Section", run: () => { location.hash = "#about"; } },
+  { label: "Jump to Journey", hint: "Section", run: () => { location.hash = "#journey"; } },
   { label: "Jump to Projects", hint: "Section", run: () => { location.hash = "#projects"; } },
   { label: "Jump to Terminal", hint: "Section", run: () => { location.hash = "#terminal"; } },
   { label: "Jump to GitHub", hint: "Section", run: () => { location.hash = "#github"; } },
   { label: "Jump to Contact", hint: "Section", run: () => { location.hash = "#contact"; } },
   { label: "Toggle Light / Dark mode", hint: "Theme", run: () => themeBtn.click() },
+  { label: "Cycle accent color", hint: "Theme", run: () => { const keys = Object.keys(THEME_ACCENTS); const cur = localStorage.getItem("accent") || "blue"; applyAccent(keys[(keys.indexOf(cur) + 1) % keys.length]); } },
   { label: "Open GitHub profile", hint: "github.com/shaddhow", run: () => window.open("https://github.com/shaddhow", "_blank") }
 ];
 let sel = 0, filtered = ACTIONS;
