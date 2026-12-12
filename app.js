@@ -268,7 +268,11 @@ const ACTIONS = [
   { label: "Download CRConnect APK", hint: "GitHub Release", run: () => window.open("https://github.com/shaddhow/CRConnect-App/releases/latest", "_blank") },
   { label: "Preview Caloriq screens", hint: "Flutter App", run: () => { paint(SLIDES.findIndex(s => s[0] === "caloriq")); location.hash = "#projects"; } },
   { label: "Copy email address", hint: "mahabubshaddhow@gmail.com", run: () => navigator.clipboard?.writeText("mahabubshaddhow@gmail.com").then(() => showToast("Email copied to clipboard!")) },
-  { label: "Jump to About & GitHub", hint: "Section", run: () => { location.hash = "#about"; } },
+  { label: "Jump to About", hint: "Section", run: () => { location.hash = "#about"; } },
+  { label: "Jump to Projects", hint: "Section", run: () => { location.hash = "#projects"; } },
+  { label: "Jump to Terminal", hint: "Section", run: () => { location.hash = "#terminal"; } },
+  { label: "Jump to GitHub", hint: "Section", run: () => { location.hash = "#github"; } },
+  { label: "Jump to Contact", hint: "Section", run: () => { location.hash = "#contact"; } },
   { label: "Toggle Light / Dark mode", hint: "Theme", run: () => themeBtn.click() },
   { label: "Open GitHub profile", hint: "github.com/shaddhow", run: () => window.open("https://github.com/shaddhow", "_blank") }
 ];
