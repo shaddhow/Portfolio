@@ -82,7 +82,7 @@ paint(0);
 auto();
 
 // Smooth word cycler (zero layout shift)
-const words = ["Android apps.", "Flutter apps.", "smooth motion.", "ideas fast."];
+const words = ["Android apps.", "Flutter apps.", "CPU schedulers.", "smooth motion.", "ideas fast."];
 let w = 0;
 const typeEl = $("type");
 typeEl.textContent = words[0];
@@ -107,6 +107,10 @@ const tools = [
   ["Android", "android/android-original.svg"],
   ["C++", "cplusplus/cplusplus-original.svg"],
   ["Python", "python/python-original.svg"],
+  ["JavaScript", "javascript/javascript-original.svg"],
+  ["HTML5", "html5/html5-original.svg"],
+  ["CSS3", "css3/css3-original.svg"],
+  ["Node.js", "nodejs/nodejs-original.svg"],
   ["Git", "git/git-original.svg"],
   ["GitHub", "github/github-original.svg", 1],
   ["Figma", "figma/figma-original.svg"],
@@ -181,8 +185,8 @@ const termOut = $("termOut"), termCmd = $("termCmd");
 const TERM_CMDS = {
   help: "Commands: bio, skills, apps, vibe, clear",
   bio: "Mahabub-A-Khoda Shaddha — CSE @ BUBT, Dhaka. Mobile App Developer & Motion Designer.",
-  skills: "Flutter, Dart, Kotlin, Java, C++, Python | Git, Firebase, Postman | Figma, After Effects, Photoshop, Illustrator.",
-  apps: "Released: CRConnect v1.3.1 (BUBT Voting & Routine) | Building: Caloriq, OMNI_CALC, EduTrack, ExpenseTracker.",
+  skills: "Flutter, Dart, Kotlin, Java, C++, Python, JavaScript, HTML/CSS, Node.js | Git, Firebase, Postman | Figma, After Effects, Photoshop, Illustrator.",
+  apps: "Released: CRConnect v1.3.1 (BUBT Voting & Routine) | Web: CPU Scheduling Simulator | Building: Caloriq, OMNI_CALC, EduTrack, ExpenseTracker.",
   vibe: "\"Vibe coding is turning logic and creativity into instant digital reality with AI and focus.\" ⚡"
 };
 function execTerm(raw) {
@@ -267,6 +271,7 @@ const ACTIONS = [
   { label: "View CRConnect (v1.3.1)", hint: "Main App", run: () => { paint(0); location.hash = "#projects"; } },
   { label: "Download CRConnect APK", hint: "GitHub Release", run: () => window.open("https://github.com/shaddhow/CRConnect-App/releases/latest", "_blank") },
   { label: "Preview Caloriq screens", hint: "Flutter App", run: () => { paint(SLIDES.findIndex(s => s[0] === "caloriq")); location.hash = "#projects"; } },
+  { label: "Open CPU Scheduling Simulator", hint: "Web App", run: () => window.open("https://shaddhow.github.io/CPU-Scheduling-Simulator/", "_blank") },
   { label: "Copy email address", hint: "mahabubshaddhow@gmail.com", run: () => navigator.clipboard?.writeText("mahabubshaddhow@gmail.com").then(() => showToast("Email copied to clipboard!")) },
   { label: "Jump to About", hint: "Section", run: () => { location.hash = "#about"; } },
   { label: "Jump to Projects", hint: "Section", run: () => { location.hash = "#projects"; } },
