@@ -172,7 +172,7 @@ fetch("https://api.github.com/users/shaddhow/repos?sort=pushed&per_page=30")
   .catch(() => {});
 
 // Copy email buttons
-const copyEmail = () => navigator.clipboard?.writeText("mahbubshaddhow@gmail.com").then(() => showToast("Email copied to clipboard!"));
+const copyEmail = () => navigator.clipboard?.writeText("mahabubshaddhow@gmail.com").then(() => showToast("Email copied to clipboard!"));
 $("copyMailBtn").onclick = copyEmail;
 $("copyMailBtn2").onclick = copyEmail;
 
@@ -267,7 +267,7 @@ const ACTIONS = [
   { label: "View CRConnect (v1.3.1)", hint: "Main App", run: () => { paint(0); location.hash = "#projects"; } },
   { label: "Download CRConnect APK", hint: "GitHub Release", run: () => window.open("https://github.com/shaddhow/CRConnect-App/releases/latest", "_blank") },
   { label: "Preview Caloriq screens", hint: "Flutter App", run: () => { paint(SLIDES.findIndex(s => s[0] === "caloriq")); location.hash = "#projects"; } },
-  { label: "Copy email address", hint: "mahbubshaddhow@gmail.com", run: () => navigator.clipboard?.writeText("mahbubshaddhow@gmail.com").then(() => showToast("Email copied to clipboard!")) },
+  { label: "Copy email address", hint: "mahabubshaddhow@gmail.com", run: () => navigator.clipboard?.writeText("mahabubshaddhow@gmail.com").then(() => showToast("Email copied to clipboard!")) },
   { label: "Jump to About & GitHub", hint: "Section", run: () => { location.hash = "#about"; } },
   { label: "Toggle Light / Dark mode", hint: "Theme", run: () => themeBtn.click() },
   { label: "Open GitHub profile", hint: "github.com/shaddhow", run: () => window.open("https://github.com/shaddhow", "_blank") }
