@@ -205,7 +205,7 @@ const TERM_CMDS = {
   help: "Commands: bio, skills, apps, vibe, clear",
   bio: "Mahabub-A-Khoda Shaddha — CSE @ BUBT, Dhaka. Mobile App Developer & Motion Designer.",
   skills: "Flutter, Dart, Kotlin, Java, C++, Python, JavaScript, HTML/CSS, Node.js | Git, Firebase, Postman | Figma, After Effects, Photoshop, Illustrator.",
-  apps: "Released: CRConnect v1.3.1 (BUBT Voting & Routine) | Web: CPU Scheduling Simulator | Building: Caloriq, OMNI_CALC, EduTrack, ExpenseTracker.",
+  apps: "Released: CRConnect v1.3.1 (BUBT Voting & Routine) | Web: CPU Scheduling Simulator | Building: SpendSnap, Caloriq, OMNI_CALC, EduTrack.",
   vibe: "\"Vibe coding is turning logic and creativity into instant digital reality with AI and focus.\" ⚡"
 };
 function execTerm(raw) {
@@ -339,7 +339,7 @@ const CASES = {
     built: "A Kotlin expense tracker with SQLite and Firebase, an Obsidian & Fresh Lime UI, BDT currency support, AI receipt/item scanning, voice logging, and bKash/Nagad/bank SMS parsing. Gemini AI and ML Kit power the smart entry flow.",
     result: "v1.0 active build. Logging friction is lower and the monthly view keeps income, spending, and category analytics in one place.",
     stack: ["Kotlin", "SQLite", "Firebase", "Gemini AI", "ML Kit"],
-    links: [["Source code", "https://github.com/shaddhow/ExpenseTracker"]]
+    links: [["Source code", "https://github.com/shaddhow/SpendSnap"]]
   },
   cpusim: {
     title: "CPU Scheduling Simulator",
