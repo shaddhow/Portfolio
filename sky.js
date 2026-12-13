@@ -1,4 +1,4 @@
-/* Sky portfolio - interactions, parallax and the travelling character. */
+/* Sky portfolio - parallax clouds, scroll choreography and the winding timeline. */
 (function () {
   'use strict';
 
@@ -8,35 +8,109 @@
   var year = document.getElementById('year');
   if (year) year.textContent = String(new Date().getFullYear());
 
-  /* ---------- clouds + travelling character ---------- */
+  /* ---------- elements ---------- */
   var clouds = Array.prototype.slice.call(document.querySelectorAll('.cloud'));
-  var speeds = [0.05, 0.1, 0.07, 0.12];
+  var speeds = [0.02, 0.04, 0.03, 0.05, 0.025];
   var flyer = document.querySelector('.flyer');
   var hero = document.querySelector('.hero');
   var footer = document.querySelector('.footer');
-  var ticking = false;
+  var ground = document.querySelector('.ground');
+  var timeline = document.querySelector('.timeline');
+  var tlPath = timeline ? timeline.querySelector('.tl-svg path') : null;
 
+  var ticking = false;
+  var vh = window.innerHeight;
+  var vw = window.innerWidth;
+
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function smooth(t) { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); }
+
+  /* ---------- timeline path ---------- */
+  function buildTimelinePath() {
+    if (!timeline || !tlPath) return;
+    var W = timeline.clientWidth;
+    var H = timeline.clientHeight;
+    var svg = tlPath.ownerSVGElement;
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    var nodes = Array.prototype.slice.call(timeline.querySelectorAll('.node'));
+    if (!nodes.length) return;
+    var cx = W / 2;
+    var ys = nodes.map(function (n) { return n.offsetTop + 33; });
+    var d = 'M ' + cx + ' ' + ys[0];
+    for (var i = 1; i < ys.length; i++) {
+      var y0 = ys[i - 1];
+      var y1 = ys[i];
+      var amp = W * 0.2 * (i % 2 ? 1 : -1);
+      d += ' C ' + (cx + amp) + ' ' + (y0 + (y1 - y0) * 0.33) +
+           ', ' + (cx - amp) + ' ' + (y1 - (y1 - y0) * 0.33) +
+           ', ' + cx + ' ' + y1;
+    }
+    tlPath.setAttribute('d', d);
+  }
+
+  /* ---------- one scroll frame ---------- */
   function onFrame() {
     ticking = false;
     var y = window.scrollY || window.pageYOffset;
 
+    /* clouds drift all the way from hero to the end of experience */
     if (!reduced) {
       clouds.forEach(function (c, i) {
         c.style.transform = 'translate3d(0,' + (y * speeds[i % speeds.length]).toFixed(1) + 'px,0)';
       });
     }
 
-    if (!flyer || !hero || !footer) return;
-    var narrow = window.innerWidth < 1400;
-    if (reduced || narrow) { flyer.style.opacity = '0'; return; }
-    var start = hero.offsetTop + hero.offsetHeight * 0.5;
-    var end = footer.offsetTop - window.innerHeight * 0.35;
-    var p = (y - start) / Math.max(1, end - start);
-    if (p <= 0 || p >= 1) { flyer.style.opacity = '0'; return; }
-    var max = window.innerHeight - flyer.offsetHeight;
-    var rot = Math.sin(p * Math.PI * 5) * 9;
+    /* hero: leave the empty chair behind after 2% */
+    if (hero) document.body.classList.toggle('scrolled', y > hero.offsetHeight * 0.02);
+
+    /* timeline dashed path marches as you scroll */
+    if (timeline && tlPath) {
+      var tr = timeline.getBoundingClientRect();
+      var tp = clamp((vh - tr.top) / (vh + tr.height), 0, 1);
+      tlPath.style.strokeDashoffset = String((-tp * 240).toFixed(1));
+    }
+
+    /* travelling character */
+    if (!flyer || !hero || !footer || !ground) return;
+    if (reduced || vw < 1400) { flyer.style.opacity = '0'; return; }
+
+    var fh = flyer.offsetHeight || vh * 0.34;
+    var fw = fh * 0.54;
+    var bar = ground.getBoundingClientRect();
+    var maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
+    var start = hero.offsetHeight * 0.02;
+    var p = clamp((y - start) / Math.max(1, maxScroll - start), 0, 1);
+
+    if (p <= 0.02) { flyer.style.opacity = '0'; flyer.classList.remove('landing'); return; }
+
+    /* free-flight path */
+    var freeY = p * (vh - fh);
+    var freeX;
+    if (p < 0.2) {
+      freeX = 0;
+    } else if (p < 0.4) {
+      freeX = smooth((p - 0.2) / 0.2) * vw * 0.12;                    /* drift right through About */
+    } else if (p < 0.62) {
+      freeX = vw * 0.12 + Math.sin((p - 0.4) / 0.22 * Math.PI) * vw * 0.05;  /* weave through Work */
+    } else if (p < 0.92) {
+      freeX = Math.sin((p - 0.62) / 0.3 * Math.PI * 2) * vw * 0.08;    /* follow the winding path */
+    } else {
+      freeX = 0;
+    }
+    var tilt = -10 + 18 * p + Math.sin(p * Math.PI * 4) * 3;
+
+    /* landing on the glowing ground bar */
+    var k = smooth((p - 0.86) / 0.14);
+    var targetX = bar.left + bar.width / 2 - fw / 2;
+    var targetY = bar.top - fh + 4;
+    var x = lerp(freeX, targetX, k);
+    var yy = lerp(freeY, targetY, k);
+    var rot = lerp(tilt, 0, k);
+
     flyer.style.opacity = '1';
-    flyer.style.transform = 'translate3d(0,' + (p * max).toFixed(1) + 'px,0) rotate(' + rot.toFixed(1) + 'deg)';
+    flyer.classList.toggle('landing', k > 0.5);
+    flyer.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + yy.toFixed(1) + 'px,0) rotate(' + rot.toFixed(1) + 'deg)';
   }
 
   function requestFrame() {
@@ -47,21 +121,29 @@
   }
 
   window.addEventListener('scroll', requestFrame, { passive: true });
-  window.addEventListener('resize', requestFrame);
+  window.addEventListener('resize', function () {
+    vh = window.innerHeight;
+    vw = window.innerWidth;
+    buildTimelinePath();
+    requestFrame();
+  });
+  window.addEventListener('load', function () {
+    buildTimelinePath();
+    requestFrame();
+  });
+  buildTimelinePath();
   onFrame();
 
   /* ---------- reveal on scroll ---------- */
   var targets = document.querySelectorAll(
-    '.about h2, .about .lead, .about .sub, .gh-strip, .work-head h2, .work-head p, .polaroid, .node-card, .work .more, .terminal, .foot-mail, .foot-links'
+    '.about h2, .about .lead, .work-head h2, .work-head p, .polaroid, .node-card, .foot-mail, .foot-bottom'
   );
 
   if ('IntersectionObserver' in window && !reduced) {
-    var counts = {};
     Array.prototype.forEach.call(targets, function (el) {
-      var key = el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : 0;
-      counts[key] = (counts[key] || 0) + 1;
       el.classList.add('reveal');
-      el.style.transitionDelay = Math.min(0.3, (counts[key] - 1) * 0.07) + 's';
+      var siblings = el.parentElement ? Array.prototype.slice.call(el.parentElement.children).indexOf(el) : 0;
+      el.style.transitionDelay = Math.min(0.28, siblings * 0.06) + 's';
     });
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
@@ -73,106 +155,4 @@
     }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
     Array.prototype.forEach.call(targets, function (el) { io.observe(el); });
   }
-
-  /* ---------- GitHub stats ---------- */
-  function ghStats() {
-    fetch('https://api.github.com/users/shaddhow')
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (u) {
-        if (!u) return;
-        var repos = document.getElementById('gh-repos');
-        var fol = document.getElementById('gh-followers');
-        if (repos) repos.textContent = u.public_repos;
-        if (fol) fol.textContent = u.followers;
-        return fetch('https://api.github.com/users/shaddhow/repos?per_page=100')
-          .then(function (r) { return r.ok ? r.json() : null; })
-          .then(function (list) {
-            if (!list) return;
-            var stars = list.reduce(function (a, r) { return a + (r.stargazers_count || 0); }, 0);
-            var st = document.getElementById('gh-stars');
-            if (st) st.textContent = stars;
-          });
-      })
-      .catch(function () { /* keep the dashes */ });
-  }
-  ghStats();
-
-  /* ---------- terminal ---------- */
-  var out = document.getElementById('termOut');
-  var form = document.getElementById('termForm');
-  var input = document.getElementById('termCmd');
-  if (!out || !form || !input) return;
-
-  function line(text, cls) {
-    var p = document.createElement('p');
-    if (cls) p.className = cls;
-    p.textContent = text;
-    out.appendChild(p);
-    out.scrollTop = out.scrollHeight;
-  }
-
-  var commands = {
-    help: function () {
-      line('Available commands:');
-      line('  bio      - who I am', 'tm-mute');
-      line('  skills   - what I build with', 'tm-mute');
-      line('  apps     - my projects', 'tm-mute');
-      line('  vibe     - a random thought', 'tm-mute');
-      line('  contact  - how to reach me', 'tm-mute');
-      line('  clear    - clear the screen', 'tm-mute');
-    },
-    bio: function () {
-      line('Mahabub-A-Khoda Shaddha (সাধ্য)', 'tm-key');
-      line('Mobile app developer - Flutter & Kotlin. CSE student at BUBT, Dhaka.', 'tm-ok');
-    },
-    skills: function () {
-      line('mobile   : Flutter, Dart, Kotlin, Java, Android SDK', 'tm-key');
-      line('web      : HTML, CSS, JavaScript, Node.js', 'tm-key');
-      line('tools    : Firebase, Git, Figma, After Effects', 'tm-key');
-    },
-    apps: function () {
-      line('CRConnect  - BUBT campus app (Kotlin, Firebase)', 'tm-ok');
-      line('Caloriq    - calorie tracker (Flutter, Material 3)', 'tm-ok');
-      line('SpendSnap  - AI expense tracker (Kotlin, Gemini)', 'tm-ok');
-      line('CPU Sim    - scheduling visualizer (web)', 'tm-ok');
-      line('OMNI_CALC  - scientific calculator (Flutter)', 'tm-ok');
-      line('EduTrack   - student records desktop app (Python)', 'tm-ok');
-    },
-    vibe: function () {
-      var vibes = [
-        'Ship small, ship often, then polish what people actually use.',
-        'A Gantt chart is worth a thousand waiting-time calculations.',
-        'Vibe coding is just fast iteration with taste.',
-        'Offline-first is a feature, not an afterthought.'
-      ];
-      line(vibes[Math.floor(Math.random() * vibes.length)], 'tm-warn');
-    },
-    contact: function () {
-      line('email   : mahabubshaddhow@gmail.com', 'tm-key');
-      line('github  : github.com/shaddhow', 'tm-key');
-      line('linkedin: linkedin.com/in/mahabubshaddhow', 'tm-key');
-    },
-    clear: function () { out.innerHTML = ''; }
-  };
-
-  function run(raw) {
-    var cmd = String(raw || '').trim().toLowerCase();
-    if (!cmd) return;
-    line('$ ' + cmd, 'tm-mute');
-    if (commands[cmd]) commands[cmd]();
-    else line("command not found: " + cmd + "  (try 'help')", 'tm-warn');
-  }
-
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    run(input.value);
-    input.value = '';
-  });
-
-  Array.prototype.forEach.call(document.querySelectorAll('.term-actions button'), function (b) {
-    b.addEventListener('click', function () {
-      run(b.getAttribute('data-cmd'));
-      input.focus();
-    });
-  });
 })();
