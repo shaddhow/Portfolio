@@ -1,7 +1,7 @@
 :root {
   color-scheme: dark;
   --bg: #070B14;
-  --card: rgba(255, 255, 255, .05);
+  --card: rgba(15, 22, 38, .82);
   --line: rgba(255, 255, 255, .1);
   --ink: #EEF3FF;
   --mute: #93A0B8;
@@ -16,7 +16,7 @@
 :root[data-theme="light"] {
   color-scheme: light;
   --bg: #F3F6FC;
-  --card: rgba(255, 255, 255, .78);
+  --card: rgba(255, 255, 255, .86);
   --line: rgba(15, 23, 42, .11);
   --ink: #0B1220;
   --mute: #4B5A73;
@@ -40,12 +40,12 @@
 :root[data-theme="light"] .toast { color: #EEF3FF; }
 
 * { box-sizing: border-box; margin: 0; }
-html { overflow-x: hidden; scroll-behavior: smooth; scroll-padding-top: 90px; }
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
 body {
   background: var(--bg);
   color: var(--ink);
   font: 400 17px/1.6 "DM Sans", system-ui, sans-serif;
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 h1, h2, h3 {
@@ -58,23 +58,26 @@ a { color: inherit; }
 .wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
 
 #prog {
-  position: fixed; top: 0; left: 0; height: 3px; width: 0;
+  position: fixed; top: 0; left: 0; height: 3px; width: 100%;
   background: linear-gradient(90deg, var(--blue), var(--violet), var(--mint));
+  transform: scaleX(0); transform-origin: left; will-change: transform;
   z-index: 20;
 }
 #glow {
-  position: fixed; inset: 0; pointer-events: none; z-index: 0;
-  background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 30%), rgba(46, 139, 255, .16), transparent 70%);
+  position: fixed; top: 0; left: 0; width: 520px; height: 520px; border-radius: 50%;
+  pointer-events: none; z-index: 0; will-change: transform;
+  transform: translate3d(50vw, 30vh, 0) translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(46, 139, 255, .16), transparent 70%);
 }
-.aurora { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.aurora { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; contain: strict; }
 .aurora i {
-  position: absolute; width: 48vw; height: 48vw; border-radius: 50%;
-  filter: blur(90px); opacity: .38;
+  position: absolute; width: 58vw; height: 58vw; border-radius: 50%;
+  opacity: .34; will-change: transform;
   animation: drift 18s ease-in-out infinite alternate;
 }
-.aurora i:nth-child(1) { background: var(--blue); top: -15%; left: -10%; }
-.aurora i:nth-child(2) { background: var(--violet); top: 20%; right: -15%; animation-duration: 23s; }
-.aurora i:nth-child(3) { background: var(--mint); bottom: -25%; left: 25%; opacity: .2; animation-duration: 27s; }
+.aurora i:nth-child(1) { background: radial-gradient(circle, var(--blue) 0%, transparent 68%); top: -18%; left: -12%; }
+.aurora i:nth-child(2) { background: radial-gradient(circle, var(--violet) 0%, transparent 68%); top: 16%; right: -18%; animation-duration: 23s; }
+.aurora i:nth-child(3) { background: radial-gradient(circle, var(--mint) 0%, transparent 68%); bottom: -28%; left: 22%; opacity: .22; animation-duration: 27s; }
 @keyframes drift { to { transform: translate(8vw, 6vh) scale(1.2); } }
 
 main, header, footer { position: relative; z-index: 1; }
@@ -111,10 +114,13 @@ header { position: sticky; top: 14px; z-index: 10; display: flex; justify-conten
   background: var(--card); border: 1px solid var(--line); margin-bottom: 24px;
 }
 .dot {
-  width: 9px; height: 9px; border-radius: 50%; background: var(--mint);
-  box-shadow: 0 0 0 0 var(--mint); animation: ping 1.8s infinite;
+  position: relative; width: 9px; height: 9px; border-radius: 50%; background: var(--mint);
 }
-@keyframes ping { 70% { box-shadow: 0 0 0 10px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
+.dot::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: var(--mint); animation: ping 1.8s ease-out infinite;
+}
+@keyframes ping { 0% { transform: scale(1); opacity: .75; } 70%, 100% { transform: scale(2.8); opacity: 0; } }
 h1 { font-size: clamp(36px, 5vw, 64px); font-weight: 800; }
 .grad {
   display: inline-block;
@@ -159,7 +165,7 @@ h2 { font-size: clamp(34px, 5vw, 56px); font-weight: 800; margin-bottom: 34px; m
 .bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
 .card {
   background: var(--card); border: 1px solid var(--line);
-  border-radius: var(--r); padding: 28px; backdrop-filter: blur(10px);
+  border-radius: var(--r); padding: 28px;
 }
 .card h3 { font-size: 25px; margin-bottom: 10px; }
 .card p { color: var(--mute); }
@@ -369,8 +375,9 @@ footer { padding: 26px 0 40px; color: var(--mute); font-size: 15px; text-align: 
   grid-template-columns: .85fr 1.15fr; gap: 30px; align-items: center; padding: 36px;
 }
 .app:before, article.wip:before {
-  content: ""; position: absolute; width: 340px; height: 340px; border-radius: 50%;
-  background: var(--a); filter: blur(100px); opacity: .22; top: -120px; left: -80px; pointer-events: none;
+  content: ""; position: absolute; width: 460px; height: 460px; border-radius: 50%;
+  background: radial-gradient(circle, var(--a) 0%, transparent 68%);
+  opacity: .26; top: -160px; left: -120px; pointer-events: none;
 }
 .app > *, article.wip > * { position: relative; }
 .lg {
@@ -630,10 +637,11 @@ article.wip { position: relative; overflow: hidden; min-height: 360px; display: 
 }
 .mgantt i { display: block; height: 100%; width: var(--w); background: var(--c); opacity: .9; border-radius: 3px; }
 .mgantt span {
-  position: absolute; top: -2px; bottom: -2px; width: 2px; background: #fff;
-  box-shadow: 0 0 6px rgba(255, 255, 255, .8); animation: sweep 4.5s linear infinite;
+  position: absolute; inset: -2px 0; pointer-events: none;
+  background: linear-gradient(90deg, transparent calc(100% - 2px), #fff 100%);
+  animation: sweep 4.5s linear infinite; will-change: transform;
 }
-@keyframes sweep { from { left: 0; } to { left: 100%; } }
+@keyframes sweep { from { transform: translateX(-100%); } to { transform: translateX(0%); } }
 
 /* ---------- Case study modal ---------- */
 .case-box {
@@ -729,8 +737,7 @@ body.modal-open { overflow: hidden; }
   .lb-nav.next { right: 4px; }
   .toast { max-width: calc(100vw - 32px); text-align: center; }
   #glow { display: none; }
-  .aurora i { animation: none; filter: blur(56px); opacity: .22; }
-  .card { backdrop-filter: none; }
+  .aurora i { animation: none; opacity: .22; }
   .accents { display: none; }
   .sec-head { margin-bottom: 22px; }
   .sec-head .eyebrow { margin-bottom: 10px; font-size: 11px; }
