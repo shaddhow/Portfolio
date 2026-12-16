@@ -150,15 +150,35 @@ const clk = () => $("clock").textContent = fmt.format(new Date());
 clk();
 setInterval(clk, 1000);
 
-// Pointer glow + scroll progress
-addEventListener("pointermove", e => {
-  document.documentElement.style.setProperty("--mx", e.clientX + "px");
-  document.documentElement.style.setProperty("--my", e.clientY + "px");
-});
-addEventListener("scroll", () => {
-  const d = document.documentElement;
-  $("prog").style.width = (d.scrollTop / (d.scrollHeight - innerHeight) * 100) + "%";
-}, { passive: true });
+// Pointer glow + scroll progress (rAF-throttled, GPU-composited)
+const glowEl = $("glow");
+if (glowEl && !rm && matchMedia("(hover:hover)").matches) {
+  let mx = 0, my = 0, glowRaf = 0;
+  addEventListener("pointermove", e => {
+    mx = e.clientX;
+    my = e.clientY;
+    if (!glowRaf) {
+      glowRaf = requestAnimationFrame(() => {
+        glowEl.style.transform = `translate3d(${mx}px,${my}px,0) translate(-50%,-50%)`;
+        glowRaf = 0;
+      });
+    }
+  }, { passive: true });
+}
+
+const progEl = $("prog");
+if (progEl) {
+  let progRaf = 0;
+  const paintProg = () => {
+    progRaf = 0;
+    const d = document.documentElement;
+    const max = Math.max(1, d.scrollHeight - innerHeight);
+    progEl.style.transform = `scaleX(${Math.min(1, Math.max(0, d.scrollTop / max))})`;
+  };
+  addEventListener("scroll", () => {
+    if (!progRaf) progRaf = requestAnimationFrame(paintProg);
+  }, { passive: true });
+}
 
 // Scroll reveal
 const io = new IntersectionObserver(es => es.forEach(e => {
@@ -271,16 +291,31 @@ document.querySelectorAll(".award-photo").forEach(btn => {
 $("photoClose").onclick = () => { photoLb.hidden = true; };
 photoLb.onclick = e => { if (e.target === photoLb) photoLb.hidden = true; };
 
-// Subtle 3D tilt on desktop cards
+// Subtle 3D tilt on desktop cards (cached rect + rAF to avoid scroll/hover layout thrash)
 if (!rm && matchMedia("(hover:hover)").matches) {
-  document.querySelectorAll("article.wip, .bento .card").forEach(card => {
+  const tiltCards = [...document.querySelectorAll("article.wip, .bento .card")];
+  const cardRects = new WeakMap();
+  addEventListener("scroll", () => tiltCards.forEach(c => cardRects.delete(c)), { passive: true });
+  tiltCards.forEach(card => {
+    let tx = 0, ty = 0, tiltRaf = 0;
+    card.addEventListener("pointerenter", () => { cardRects.set(card, card.getBoundingClientRect()); }, { passive: true });
     card.addEventListener("pointermove", e => {
-      const r = card.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - .5;
-      const y = (e.clientY - r.top) / r.height - .5;
-      card.style.transform = `perspective(900px) rotateX(${(-y * 4).toFixed(2)}deg) rotateY(${(x * 4).toFixed(2)}deg)`;
-    });
-    card.addEventListener("pointerleave", () => { card.style.transform = ""; });
+      let rect = cardRects.get(card);
+      if (!rect) { rect = card.getBoundingClientRect(); cardRects.set(card, rect); }
+      tx = (e.clientX - rect.left) / rect.width - .5;
+      ty = (e.clientY - rect.top) / rect.height - .5;
+      if (!tiltRaf) {
+        tiltRaf = requestAnimationFrame(() => {
+          card.style.transform = `perspective(900px) rotateX(${(-ty * 4).toFixed(2)}deg) rotateY(${(tx * 4).toFixed(2)}deg)`;
+          tiltRaf = 0;
+        });
+      }
+    }, { passive: true });
+    card.addEventListener("pointerleave", () => {
+      cardRects.delete(card);
+      if (tiltRaf) { cancelAnimationFrame(tiltRaf); tiltRaf = 0; }
+      card.style.transform = "";
+    }, { passive: true });
   });
 }
 
