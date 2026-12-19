@@ -33,10 +33,9 @@ applyAccent(localStorage.getItem("accent") || "blue");
 
 const ACCENTS = { caloriq: "#C7F36B", cr: "#2E8BFF", spendsnap: "#A3E635" };
 const SLIDES = [
-  ["cr", "assets/edu-routine.webp", "CRConnect: weekly class routine"],
-  ["cr", "assets/edu-reschedule.webp", "CRConnect: move or reschedule a class"],
-  ["cr", "assets/edu-academics.webp", "CRConnect: academics, courses and CGPA"],
-  ["cr", "assets/edu-profile.webp", "CRConnect: student profile"],
+  ["cr", "assets/edu-routine.webp", "CRConnect: today's classes, countdown and week strip"],
+  ["cr", "assets/edu-academics.webp", "CRConnect: academic overview, attendance and CGPA"],
+  ["cr", "assets/edu-profile.webp", "CRConnect: student profile and app preferences"],
   ["caloriq", "assets/caloriq-splash.webp", "Caloriq: splash screen"],
   ["caloriq", "assets/caloriq-signin.webp", "Caloriq: sign in or continue as guest"],
   ["caloriq", "assets/caloriq-home.webp", "Caloriq: daily budget, water, weight and meals"],
@@ -225,7 +224,7 @@ const TERM_CMDS = {
   help: "Commands: bio, skills, apps, vibe, clear",
   bio: "Mahabub-A-Khoda Shaddha — CSE @ BUBT, Dhaka. Mobile App Developer & Motion Designer.",
   skills: "Flutter, Dart, Kotlin, Java, C++, Python, JavaScript, HTML/CSS, Node.js | Git, Firebase, Postman | Figma, After Effects, Photoshop, Illustrator.",
-  apps: "Released: CRConnect v1.3.1 (BUBT Voting & Routine) | Web: CPU Scheduling Simulator | Building: Caloriq, OMNI_CALC, EduTrack, ExpenseTracker.",
+  apps: "Released: CRConnect v1.5.0 (BUBT Voting & Routine) | Web: CPU Scheduling Simulator | Building: Caloriq, SpendSnap, OMNI_CALC, EduTrack.",
   vibe: "\"Vibe coding is turning logic and creativity into instant digital reality with AI and focus.\" ⚡"
 };
 function execTerm(raw) {
@@ -342,14 +341,14 @@ if (filterBar) {
 const CASES = {
   cr: {
     title: "CRConnect",
-    kicker: "Android · Official release v1.3.1",
+    kicker: "Android · Official release v1.5.0",
     logo: "assets/crconnect-logo.webp",
     img: "assets/edu-routine.webp",
     alt: "CRConnect weekly class routine screen",
-    problem: "BUBT students juggled CR election notices, class routines, rescheduling requests, and CGPA/advisor information across scattered channels. Elections were slow to count and vulnerable to duplicate voting.",
-    built: "A native Android platform with a secure CR election flow (anti-dual-voting), weekly class routines, one-week rescheduling, academic and CGPA views, and a student profile. The dark glass UI was designed in Figma and implemented in Kotlin/Java with Firebase.",
-    result: "Shipped as an official release (v1.3.1) and used by BUBT students. Routine academic tasks now live in one fast mobile experience.",
-    stack: ["Kotlin", "Java", "Android SDK", "Firebase", "Figma"],
+    problem: "BUBT students and faculty juggled CR election notices, class routines, classroom notices, rescheduling requests, and CGPA/advisor information across scattered channels. Elections were slow to count and vulnerable to duplicate voting.",
+    built: "A native Android platform with secure CR elections (anti-dual-voting, run-off tie-breakers, PDF result export), a Jetpack Compose teacher portal with classroom notices and routine sync, weekly class routines with per-class reminders and rescheduling, academic/CGPA views, and a student profile. The sky-blue student UI and dark glass teacher console are backed by Firebase, Android Keystore AES-GCM encryption for remembered logins, and R8-hardened builds.",
+    result: "Shipped as an official release (v1.5.0) used by BUBT students and faculty. Elections, routines, notices, and academic tracking now live in one fast mobile experience.",
+    stack: ["Kotlin", "Java", "Jetpack Compose", "Android SDK", "Firebase", "Figma"],
     links: [["Source code", "https://github.com/shaddhow/CRConnect-App"], ["Download APK", "https://github.com/shaddhow/CRConnect-App/releases/latest"]]
   },
   caloriq: {
@@ -374,7 +373,7 @@ const CASES = {
     built: "A Kotlin expense tracker with SQLite and Firebase, an Obsidian & Fresh Lime UI, BDT currency support, AI receipt/item scanning, voice logging, and bKash/Nagad/bank SMS parsing. Gemini AI and ML Kit power the smart entry flow.",
     result: "v1.0 active build. Logging friction is lower and the monthly view keeps income, spending, and category analytics in one place.",
     stack: ["Kotlin", "SQLite", "Firebase", "Gemini AI", "ML Kit"],
-    links: [["Source code", "https://github.com/shaddhow/ExpenseTracker"]]
+    links: [["Source code", "https://github.com/shaddhow/SpendSnap"]]
   },
   cpusim: {
     title: "CPU Scheduling Simulator",
@@ -423,7 +422,7 @@ addEventListener("keydown", e => { if (e.key === "Escape" && !caseModal.hidden) 
 // Spotlight Command Palette (⌘K / Ctrl+K)
 const cmd = $("cmd"), cmdIn = $("cmdIn"), cmdList = $("cmdList");
 const ACTIONS = [
-  { label: "View CRConnect (v1.3.1)", hint: "Main App", run: () => { paint(0); location.hash = "#projects"; } },
+  { label: "View CRConnect (v1.5.0)", hint: "Main App", run: () => { paint(0); location.hash = "#projects"; } },
   { label: "Download CRConnect APK", hint: "GitHub Release", run: () => window.open("https://github.com/shaddhow/CRConnect-App/releases/latest", "_blank") },
   { label: "Preview Caloriq screens", hint: "Flutter App", run: () => { paint(SLIDES.findIndex(s => s[0] === "caloriq")); location.hash = "#projects"; } },
   { label: "Open CPU Scheduling Simulator", hint: "Web App", run: () => window.open("https://shaddhow.github.io/CPU-Scheduling-Simulator/", "_blank") },

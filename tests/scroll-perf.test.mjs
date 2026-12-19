@@ -165,7 +165,7 @@ test("CSS removes heavy blur & non-composited scroll blockers", () => {
 
 test("HTML bumps cache-busting query versions", () => {
   assert.match(html, /styles\.css\?v=7/);
-  assert.match(html, /app\.js\?v=8/);
+  assert.match(html, /app\.js\?v=9/);
 });
 
 test("scroll progress uses rAF-throttled scaleX and clamps edge values", () => {
