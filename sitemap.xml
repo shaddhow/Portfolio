@@ -3,12 +3,18 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://shaddhow.github.io/Portfolio/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <image:image>
       <image:loc>https://shaddhow.github.io/Portfolio/assets/mahabub-shaddhow.jpg</image:loc>
       <image:title>Mahabub Shaddhow portrait</image:title>
     </image:image>
+  </url>
+  <url>
+    <loc>https://shaddhow.github.io/Portfolio/crconnect/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
 </urlset>

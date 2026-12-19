@@ -185,8 +185,25 @@ const io = new IntersectionObserver(es => es.forEach(e => {
     e.target.classList.add("in");
     io.unobserve(e.target);
   }
-}), { threshold: .12 });
+}), { threshold: .05, rootMargin: "0px 0px -6% 0px" });
 document.querySelectorAll(".rv").forEach(el => io.observe(el));
+
+// Direct links and hash navigation must never land on hidden reveal blocks
+const revealIn = scope => {
+  if (!scope) return;
+  if (scope.classList?.contains("rv")) scope.classList.add("in");
+  scope.querySelectorAll?.(".rv").forEach(el => el.classList.add("in"));
+};
+const revealHash = () => {
+  const id = decodeURIComponent(location.hash.slice(1));
+  if (!id) return;
+  const target = document.getElementById(id);
+  if (!target) return;
+  revealIn(target);
+  revealIn(target.closest?.("section"));
+};
+addEventListener("hashchange", revealHash);
+revealHash();
 
 // Live GitHub stats & app repos
 const ago = d => {
