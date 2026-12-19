@@ -349,7 +349,7 @@ const CASES = {
     built: "A native Android platform with secure CR elections (anti-dual-voting, run-off tie-breakers, PDF result export), a Jetpack Compose teacher portal with classroom notices and routine sync, weekly class routines with per-class reminders and rescheduling, academic/CGPA views, and a student profile. The sky-blue student UI and dark glass teacher console are backed by Firebase, Android Keystore AES-GCM encryption for remembered logins, and R8-hardened builds.",
     result: "Shipped as an official release (v1.5.0) used by BUBT students and faculty. Elections, routines, notices, and academic tracking now live in one fast mobile experience.",
     stack: ["Kotlin", "Java", "Jetpack Compose", "Android SDK", "Firebase", "Figma"],
-    links: [["Source code", "https://github.com/shaddhow/CRConnect-App"], ["Download APK", "https://github.com/shaddhow/CRConnect-App/releases/latest"]]
+    links: [["Source code", "https://github.com/shaddhow/CRConnect-App"], ["Download APK", "https://github.com/shaddhow/CRConnect-App/releases/latest/download/CrConnect.apk"]]
   },
   caloriq: {
     title: "Caloriq",
@@ -423,7 +423,7 @@ addEventListener("keydown", e => { if (e.key === "Escape" && !caseModal.hidden) 
 const cmd = $("cmd"), cmdIn = $("cmdIn"), cmdList = $("cmdList");
 const ACTIONS = [
   { label: "View CRConnect (v1.5.0)", hint: "Main App", run: () => { paint(0); location.hash = "#projects"; } },
-  { label: "Download CRConnect APK", hint: "GitHub Release", run: () => window.open("https://github.com/shaddhow/CRConnect-App/releases/latest", "_blank") },
+  { label: "Download CRConnect APK", hint: "Direct download", run: () => window.open("https://github.com/shaddhow/CRConnect-App/releases/latest/download/CrConnect.apk", "_blank") },
   { label: "Preview Caloriq screens", hint: "Flutter App", run: () => { paint(SLIDES.findIndex(s => s[0] === "caloriq")); location.hash = "#projects"; } },
   { label: "Open CPU Scheduling Simulator", hint: "Web App", run: () => window.open("https://shaddhow.github.io/CPU-Scheduling-Simulator/", "_blank") },
   { label: "Copy email address", hint: "mahabubshaddhow@gmail.com", run: () => navigator.clipboard?.writeText("mahabubshaddhow@gmail.com").then(() => showToast("Email copied to clipboard!")) },
