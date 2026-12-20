@@ -584,21 +584,22 @@ article.wip { position: relative; overflow: hidden; min-height: 360px; display: 
 @keyframes cue { 50% { transform: translateY(4px); } }
 
 /* ---------- Journey timeline ---------- */
-.timeline { position: relative; display: grid; gap: 18px; max-width: 800px; }
-.timeline::before {
-  content: ""; position: absolute; left: 74px; top: 12px; bottom: 12px; width: 1px;
-  background: linear-gradient(180deg, var(--blue), var(--violet), transparent); opacity: .5;
+.timeline { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.tl-item { display: flex; flex-direction: column; gap: 6px; }
+.tl-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.tl-year {
+  align-self: flex-start;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font: 700 11.5px "DM Sans", sans-serif;
+  color: var(--mint);
+  letter-spacing: .04em;
+  background: color-mix(in srgb, var(--mint) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--mint) 26%, transparent);
 }
-.tl-item { display: grid; grid-template-columns: 58px 1fr; gap: 36px; align-items: start; position: relative; }
-.tl-year { padding-top: 18px; text-align: right; font: 700 13px "DM Sans", sans-serif; color: var(--mint); letter-spacing: .02em; }
-.tl-item::before {
-  content: ""; position: absolute; left: 70px; top: 22px; width: 9px; height: 9px;
-  border-radius: 50%; background: var(--bg); border: 2px solid var(--mint);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--mint) 15%, transparent);
-}
-.tl-card { padding: 20px 22px; }
-.tl-card h3 { font-size: 20px; margin-bottom: 6px; }
-.tl-card p { color: var(--mute); font-size: 15px; }
+.tl-card { padding: 15px 18px; height: 100%; }
+.tl-card h3 { font-size: 17px; margin-bottom: 4px; }
+.tl-card p { color: var(--mute); font-size: 13.5px; line-height: 1.5; }
 
 /* ---------- Project filters ---------- */
 .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: -8px 0 20px; }
@@ -743,12 +744,9 @@ body.modal-open { overflow: hidden; }
   .sec-head .eyebrow { margin-bottom: 10px; font-size: 11px; }
   .sec-sub { font-size: 15px; }
   .scroll-cue { margin-top: 22px; }
-  .timeline::before { left: 8px; }
-  .tl-item { grid-template-columns: 1fr; gap: 8px; padding-left: 28px; }
-  .tl-item::before { left: 4px; top: 8px; }
-  .tl-year { text-align: left; padding-top: 0; }
-  .tl-card { padding: 16px 18px; }
-  .tl-card h3 { font-size: 18px; }
+  .timeline { grid-template-columns: 1fr; gap: 10px; }
+  .tl-card { padding: 14px 16px; }
+  .tl-card h3 { font-size: 16.5px; }
   .filters { margin: -4px 0 16px; }
   .chip { padding: 7px 12px; font-size: 12.5px; }
   .case-box { padding: 20px; border-radius: 20px; }
